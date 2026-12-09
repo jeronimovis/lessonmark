@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Castro de Achával &amp; Asociados · Propuestas de diseño</title>
+<link rel="icon" href="assets/logo-negro.png">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F5;--ink:#161412;--muted:#5C5650;--rule:#DDD6CC;--card:#FFFFFF;--accent:#7D2F2F}
+[data-theme="dark"]{--bg:#141210;--ink:#F2EEE8;--muted:#A9A196;--rule:#34302B;--card:#1D1A17;--accent:#E0A7A0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Libre Franklin',system-ui,sans-serif;transition:background .3s,color .3s}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+header{border-bottom:1px solid var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.logo{height:64px;width:auto;align-self:flex-start;display:block}
+[data-theme="dark"] .logo-light{display:none}
+[data-theme="light"] .logo-dark{display:none}
+.theme{background:none;border:1px solid var(--rule);color:var(--ink);font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;align-items:end;border-bottom:1px solid var(--rule)}
+h1{margin:0;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(44px,6vw,80px);line-height:1.02}
+.lede{margin:0;font-size:17px;line-height:1.7;color:var(--muted);max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:48px 36px;padding:64px 0 96px}
+.card{display:flex;flex-direction:column;gap:14px}
+.thumb{display:block;position:relative;overflow:hidden;border:1px solid var(--rule);background:var(--card);aspect-ratio:16/10}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.thumb:hover img{transform:scale(1.04)}
+.thumb span{position:absolute;right:12px;bottom:12px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;opacity:0;transform:translateY(6px);transition:.3s}
+.thumb:hover span,.thumb:focus-visible span{opacity:1;transform:none}
+.num{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h2{margin:0;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:34px;line-height:1.1}
+.card p{margin:0;font-size:15px;line-height:1.65;color:var(--muted)}
+.links{display:flex;gap:20px;font-size:14px;font-weight:600}
+.links a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.links a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--ink);padding:24px 0 40px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}.thumb img{transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="top">
+<span>Propuestas para el nuevo sitio web · Diciembre 2026</span>
+<button class="theme" type="button" id="theme" aria-label="Cambiar entre tema claro y oscuro">Tema oscuro</button>
+</div>
+</header>
+
+<section class="hero">
+<div class="rv" style="display:flex;flex-direction:column;gap:24px">
+<img class="logo logo-light" src="assets/logo-negro.png" alt="Castro de Achával &amp; Asociados">
+<img class="logo logo-dark" src="assets/logo-blanco.png" alt="Castro de Achával &amp; Asociados">
+<h1>Seis propuestas de diseño</h1>
+</div>
+<p class="lede rv">Cada propuesta tiene dos páginas: Inicio y Quiénes somos. Hacé clic en una imagen para recorrer el sitio completo; los enlaces del menú funcionan entre las dos páginas.</p>
+</section>
+
+<main class="grid">
+<article class="card rv">
+<a class="thumb" href="1-burdeos-clasico/index.html"><img src="assets/miniaturas/1-burdeos-clasico.jpg" alt="Vista previa de Burdeos clásico" loading="lazy"><span>Ver sitio →</span></a>
+<span class="num">01 · Colores actuales</span>
+<h2>Burdeos clásico</h2>
+<p>El burdeos del sitio actual sobre blanco, con una tipografía serif clásica. La opción más cercana a la identidad que ya tienen.</p>
+<div class="links"><a href="1-burdeos-clasico/index.html">Inicio</a><a href="1-burdeos-clasico/quienes-somos.html">Quiénes somos</a></div>
+</article>
+<article class="card rv">
+<a class="thumb" href="2-burdeos-nocturno/index.html"><img src="assets/miniaturas/2-burdeos-nocturno.jpg" alt="Vista previa de Burdeos nocturno" loading="lazy"><span>Ver sitio →</span></a>
+<span class="num">02 · Colores actuales</span>
+<h2>Burdeos nocturno</h2>
+<p>Los mismos colores en versión oscura, con Santiago del Estero de noche como portada. Elegante y dramático.</p>
+<div class="links"><a href="2-burdeos-nocturno/index.html">Inicio</a><a href="2-burdeos-nocturno/quienes-somos.html">Quiénes somos</a></div>
+</article>
+<article class="card rv">
+<a class="thumb" href="3-prensa/index.html"><img src="assets/miniaturas/3-prensa.jpg" alt="Vista previa de Prensa" loading="lazy"><span>Ver sitio →</span></a>
+<span class="num">03 · Blanco y negro</span>
+<h2>Prensa</h2>
+<p>Inspirado en un diario: columnas, filetes dobles, letra capital y fotos en blanco y negro.</p>
+<div class="links"><a href="3-prensa/index.html">Inicio</a><a href="3-prensa/quienes-somos.html">Quiénes somos</a></div>
+</article>
+<article class="card rv">
+<a class="thumb" href="4-negro-absoluto/index.html"><img src="assets/miniaturas/4-negro-absoluto.jpg" alt="Vista previa de Negro absoluto" loading="lazy"><span>Ver sitio →</span></a>
+<span class="num">04 · Blanco y negro</span>
+<h2>Negro absoluto</h2>
+<p>Fondo negro, tipografía muy grande y mucho contraste. Moderno y contundente.</p>
+<div class="links"><a href="4-negro-absoluto/index.html">Inicio</a><a href="4-negro-absoluto/quienes-somos.html">Quiénes somos</a></div>
+</article>
+<article class="card rv">
+<a class="thumb" href="5-biblioteca/index.html"><img src="assets/miniaturas/5-biblioteca.jpg" alt="Vista previa de Biblioteca" loading="lazy"><span>Ver sitio →</span></a>
+<span class="num">05 · Sorpresa</span>
+<h2>Biblioteca</h2>
+<p>Verde botella, bronce y crema, como los estantes de las fotos. Retratos con marco en arco.</p>
+<div class="links"><a href="5-biblioteca/index.html">Inicio</a><a href="5-biblioteca/quienes-somos.html">Quiénes somos</a></div>
+</article>
+<article class="card rv">
+<a class="thumb" href="6-atardecer/index.html"><img src="assets/miniaturas/6-atardecer.jpg" alt="Vista previa de Atardecer santiagueño" loading="lazy"><span>Ver sitio →</span></a>
+<span class="num">06 · Sorpresa</span>
+<h2>Atardecer santiagueño</h2>
+<p>Terracota y azul tinta, con las vistas aéreas de la ciudad y la peatonal. Cálido y local.</p>
+<div class="links"><a href="6-atardecer/index.html">Inicio</a><a href="6-atardecer/quienes-somos.html">Quiénes somos</a></div>
+</article>
+</main>
+
+<footer><span>Castro de Achával &amp; Asociados</span><span>Avellaneda N° 355, La Banda, Santiago del Estero</span></footer>
+</div>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function set(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'Tema claro':'Tema oscuro';try{localStorage.setItem('cda-theme',t)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('cda-theme')}catch(e){}
+  set(saved==='dark'?'dark':'light');
+  btn.addEventListener('click',function(){set(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+  var els=document.querySelectorAll('.rv');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var i=0;els.forEach(function(e){if(e.classList.contains('card')){e.style.transitionDelay=(i++%2)*120+'ms'}});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
