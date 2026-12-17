@@ -163,6 +163,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
 .bars .t{height:12px;background:var(--slab);border-radius:99px;overflow:hidden}
 .bars .t i{display:block;height:100%;background:var(--red);border-radius:99px}
 .bars .t i.v{background:var(--c2)}
+.bars .t i.o,.cmp .cell i.o{background:var(--muted)}
 .bars b{text-align:right;font-variant-numeric:tabular-nums}
 ol.mis{list-style:none;padding:0;margin:0;counter-reset:m}
 ol.mis > li{counter-increment:m;position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--rule)}
@@ -219,7 +220,6 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
 .cmp .cell i{display:inline-block;height:8px;background:var(--red);border-radius:99px;opacity:.75}
 .cmp .cell i.v{background:var(--c2)}
 .cmp .up{color:var(--no);font-weight:800} .cmp .dn{color:var(--ok);font-weight:800} .cmp .eq{color:var(--muted)}
-.toast{font-size:13.5px;color:var(--ok);font-weight:700}
 </style>
 </head>
 <body>
@@ -378,14 +378,25 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     'Questions', 'Conditionals', 'Modal verbs', 'Comparatives', 'Gerunds and infinitives', 'Passive voice', 'Linking words'];
   var VOC = ['Word choice', 'Collocations', 'False friends', 'Word form', 'Phrasal verbs', 'Spanish words'];
   var AREAS = GRAM.concat(VOC, ['Other']);
-  function kindOf(a) { return VOC.indexOf(a) > -1 ? 'v' : 'g'; }
+  function kindOf(a) { return a === 'Other' ? 'o' : VOC.indexOf(a) > -1 ? 'v' : 'g'; }
+  function inDeck(k) { return k === 'g' || k === 'o'; }        // the grammar deck takes grammar and Other mistakes
+  // Short or loose names the AI may use instead of the names in the list
+  var ALIAS = { noun: 'Plurals and countable nouns', nouns: 'Plurals and countable nouns', plural: 'Plurals and countable nouns', plurals: 'Plurals and countable nouns', countable: 'Plurals and countable nouns', uncountable: 'Plurals and countable nouns',
+    verb: 'Verb tenses', verbs: 'Verb tenses', tense: 'Verb tenses', tenses: 'Verb tenses', agreement: 'Subject-verb agreement', article: 'Articles', preposition: 'Prepositions', pronoun: 'Pronouns',
+    word: 'Word choice', words: 'Word choice', vocabulary: 'Word choice', lexis: 'Word choice', 'lexical choice': 'Word choice', collocation: 'Collocations', 'false friend': 'False friends',
+    'word formation': 'Word form', 'phrasal verb': 'Phrasal verbs', modals: 'Modal verbs', modal: 'Modal verbs', conditional: 'Conditionals', question: 'Questions', 'question forms': 'Questions',
+    comparative: 'Comparatives', superlatives: 'Comparatives', gerund: 'Gerunds and infinitives', infinitive: 'Gerunds and infinitives', passive: 'Passive voice', connectors: 'Linking words', linkers: 'Linking words', spanish: 'Spanish words', spanglish: 'Spanish words' };
+  function wordsOf(x) { return x.split(/[^a-z]+/).filter(Boolean).map(function (w) { return w.replace(/s$/, ''); }); }   // "tense" = "tenses"
   function areaOf(a) {
     a = one(a).toLowerCase().replace(/[–—]/g, '-');
     if (!a) return 'Other';
     var hit = AREAS.filter(function (x) { return x.toLowerCase() === a; })[0];
     if (hit) return hit;
-    hit = AREAS.filter(function (x) { var k = x.toLowerCase(); return a.indexOf(k) > -1 || k.indexOf(a) > -1; })[0];
-    return hit || 'Other';
+    if (ALIAS[a]) return ALIAS[a];
+    // whole words only: every word of the AI's name must be a word of the area, or the other way round ("nouns" never matches "pronouns")
+    var aw = wordsOf(a);
+    hit = AREAS.filter(function (x) { var kw = wordsOf(x.toLowerCase()); return aw.every(function (w) { return kw.indexOf(w) > -1; }) || kw.every(function (w) { return aw.indexOf(w) > -1; }); });
+    return hit.length === 1 ? hit[0] : 'Other';
   }
 
   /* ---------- the transcript ---------- */
@@ -419,10 +430,17 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   // Several files: read them all, sort by name (Zoom names files by date), add each as a part after what is already in the box
   var PART = /^=== Part (\d+)/;
   function readTr(files) {
-    var list = Array.prototype.slice.call(files).sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); }), out = [], left = list.length;
+    var list = Array.prototype.slice.call(files).sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); }), out = [], bad = [], left = list.length;
+    function done() {
+      if (--left > 0) return;
+      var ok = out.filter(Boolean);
+      if (ok.length) addParts(ok);
+      if (bad.length) $('tr-stats').innerHTML += ' · <b style="color:var(--no)">Could not read: ' + esc(bad.join(', ')) + '</b>';
+    }
     list.forEach(function (f, i) {
       var r = new FileReader();
-      r.onload = function () { out[i] = { name: f.name, text: cleanTranscript(String(r.result)) }; if (--left === 0) addParts(out); };
+      r.onload = function () { out[i] = { name: f.name, text: cleanTranscript(String(r.result)) }; done(); };
+      r.onerror = function () { bad.push(f.name); done(); };
       r.readAsText(f, 'utf-8');
     });
   }
@@ -443,7 +461,9 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   var MADE = '<p class="made">Made with LessonMark by Jerónimo Visñovezky</p>';
   (function () { var d = new Date(); $('date').value = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })();
   ['level', 'date'].forEach(function (id) { $(id).addEventListener('change', showPrompt); });
-  each(document.querySelectorAll('input[name=kind]'), function (r) { r.addEventListener('change', showPrompt); });
+  // Date and class can change after the answer is read: the exports follow them
+  $('date').addEventListener('change', function () { if (DATA) DATA.date = this.value; });
+  each(document.querySelectorAll('input[name=kind]'), function (r) { r.addEventListener('change', function () { showPrompt(); if (DATA) DATA.kind = kind(); }); });
   function kind() { return document.querySelector('input[name=kind]:checked').value; }
 
   /* ---------- the prompt ---------- */
@@ -509,7 +529,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   }
   function showPrompt() { $('prompt').textContent = makePrompt(); }
   showPrompt();
-  var TIP = $('copied').textContent, tipT = 0;
+  var TIP = $('copied').textContent;
   function flash(el, msg, back) { el.textContent = msg; clearTimeout(el._t); el._t = setTimeout(function () { el.textContent = back || ''; }, 6000); }
   function copyText(t, ok, bad) {
     function byHand() {
@@ -521,12 +541,12 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, byHand); else byHand();
   }
   function copyPrompt(where) {
-    if (!cleanTranscript($('tr').value)) { flash($('copied'), 'Paste the transcript in step 1 first.', TIP); return; }
+    if (!cleanTranscript($('tr').value)) { flash($('copied'), 'Paste the transcript in step 1 first.', TIP); return false; }
     copyText(makePrompt(), function () { flash($('copied'), where ? 'Copied. Paste it into ' + where + ' (Ctrl+V, or ⌘V on a Mac).' : 'Copied. Paste it into your AI chat.', TIP); },
       function () { flash($('copied'), 'Could not copy. Open “See the prompt” and copy it from there.', TIP); });
   }
   $('copy').addEventListener('click', function () { copyPrompt(''); });
-  $('ais').addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a) copyPrompt(a.textContent.trim()); });
+  $('ais').addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a && copyPrompt(a.textContent.trim()) === false) e.preventDefault(); });
 
   /* ---------- reading the answer ---------- */
   function findJson(t) {
@@ -548,7 +568,8 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   }
   function flatTxt(s) { s = String(s || '').toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return s.replace(/[‘’]/g, "'").replace(/[^a-z0-9']+/g, ' ').trim(); }
   function normalise(j, info) {
-    var warns = [], trf = flatTxt(cleanTranscript($('tr').value)), notIn = 0;
+    var warns = [], notIn = 0,
+        trf = flatTxt(cleanTranscript($('tr').value).replace(/^=== Part .*$/gm, '').replace(/^\s*[A-ZÁÉÍÓÚÑÜ][^:\n]{0,40}?:\s+/gm, ''));   // without speaker names, so a quote can run across two lines
     var d = { lessonmark: 1, date: info.date, kind: info.kind, level: info.level, summary: one(j.summary), topics: arr(j.topics).map(one).filter(Boolean),
       taught: arr(j.taught).map(word).filter(Boolean), students: [] };
     arr(j.students).forEach(function (s, si) {
@@ -580,7 +601,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     try { j = findJson(t); } catch (e) { st.className = 'status bad'; st.textContent = 'This answer has no JSON the page can read. Ask the AI: “Send only the JSON, in one code block.” Then paste its new answer.'; return; }
     var r = normalise(j, { date: $('date').value, kind: kind(), level: $('level').value });
     if (!r.data.students.length) { st.className = 'status bad'; st.textContent = 'This answer has no students in it. Ask the AI to follow the answer format in the prompt.'; return; }
-    DATA = r.data;
+    DATA = r.data; CUR_OFF = false;
     var nm = DATA.students.reduce(function (s, x) { return s + x.mistakes.length; }, 0);
     st.className = 'status ok';
     st.innerHTML = 'Ready: ' + DATA.students.length + (DATA.students.length === 1 ? ' student' : ' students') + ' · ' + nm + ' mistakes · ' + DATA.taught.length + ' words taught' +
@@ -656,7 +677,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     'h2.rn{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:36px;letter-spacing:-.02em;margin:54px 0 0;padding-top:20px;border-top:1px solid var(--ink)}h2.rn small{font:700 14px "Libre Franklin",system-ui,sans-serif;letter-spacing:.1em;color:var(--muted);margin-left:12px}' +
     '.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0}.tags span{font:15px "Libre Franklin",system-ui,sans-serif;border:1px solid var(--rule);padding:3px 12px;border-radius:99px}' +
     'ul.good{margin:0;padding-left:1.2em}ul.good li{margin:4px 0}' +
-    '.bars{display:grid;grid-template-columns:minmax(120px,200px) 1fr 34px;gap:7px 14px;align-items:center;font:15px "Libre Franklin",system-ui,sans-serif}.bars .t{height:10px;background:var(--slab);border-radius:99px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--red)}.bars .t i.v{background:var(--v)}.bars b{text-align:right}' +
+    '.bars{display:grid;grid-template-columns:minmax(120px,200px) 1fr 34px;gap:7px 14px;align-items:center;font:15px "Libre Franklin",system-ui,sans-serif}.bars .t{height:10px;background:var(--slab);border-radius:99px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--red)}.bars .t i.v{background:var(--v)}.bars .t i.o{background:var(--muted)}.bars b{text-align:right}' +
     'ol.mis{list-style:none;padding:0;margin:0;counter-reset:m}ol.mis>li{counter-increment:m;position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--rule);break-inside:avoid}' +
     'ol.mis>li:before{content:counter(m);position:absolute;left:0;top:14px;font:600 28px/1 Fraunces,Georgia,serif;color:var(--red)}.said{color:var(--muted);font-style:italic;margin:0 0 4px}.fx{margin:0}.fx s{color:var(--no)}.fx ins{color:var(--ok);text-decoration:none;font-weight:600}' +
     '.why{font:15px/1.5 "Libre Franklin",system-ui,sans-serif;color:var(--muted);margin:5px 0 0}.meta{font:700 11.5px "Libre Franklin",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}.meta .x{color:var(--red)}' +
@@ -744,7 +765,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     return { name: T.name, mistakes: T.mistakes.filter(function (m) { return ASEL[m.area]; }), words: T.words.filter(function (w) { return WSEL[w.word.toLowerCase()]; }) };
   }
   function refresh() {
-    var P = picked(), g = P.mistakes.filter(function (m) { return kindOf(m.area) === 'g'; }).length;
+    var P = picked(), g = P.mistakes.filter(function (m) { return inDeck(kindOf(m.area)); }).length;
     $('sel-note').textContent = P.mistakes.length + (P.mistakes.length === 1 ? ' mistake' : ' mistakes') + ' and ' + P.words.length + (P.words.length === 1 ? ' word' : ' words') + ' ticked.';
     $('dl-vdeck').disabled = !(P.words.length || P.mistakes.length - g);
     $('dl-gdeck').disabled = !g;
@@ -768,27 +789,28 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   });
   $('areas').addEventListener('change', function (e) { var a = e.target.getAttribute('data-area'); if (a != null) { ASEL[a] = e.target.checked; refresh(); } });
   $('words').addEventListener('change', function (e) { var w = e.target.getAttribute('data-word'); if (w != null) { WSEL[w] = e.target.checked; refresh(); } });
-  function forWhom(P) { return P.name || 'the group'; }
   function fileTag(P) { return [DATA.date, slug(P.name || 'group')].filter(Boolean).join('-'); }
 
   /* decks */
   var DECK_CSS = '.deck{max-width:640px;margin:0 auto;padding:40px 20px 60px}.deck header{border-bottom:4px double var(--ink);padding-bottom:18px;margin-bottom:26px}.deck h1{font-size:clamp(30px,5vw,46px)}' +
-    '.card{position:relative;min-height:300px;border:1px solid var(--rule);border-top:4px solid var(--red);border-radius:6px;background:var(--paper);box-shadow:0 18px 40px -24px rgba(0,0,0,.4);padding:34px 30px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;text-align:center;user-select:none}' +
+    '.card{perspective:1400px;cursor:pointer;user-select:none;outline-offset:6px}.card .in{display:grid;min-height:300px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}.card.flip .in{transform:rotateY(180deg)}.card.na .in{transition:none}' +
+    '.card .face{grid-area:1/1;position:relative;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:1px solid var(--rule);border-top:4px solid var(--red);border-radius:6px;background:var(--paper);box-shadow:0 18px 40px -24px rgba(0,0,0,.4);padding:34px 30px 46px;display:flex;flex-direction:column;justify-content:center;text-align:center}.card .back{transform:rotateY(180deg)}' +
+    '.card:hover .face{box-shadow:0 22px 46px -22px rgba(0,0,0,.5)}@media (prefers-reduced-motion:reduce){.card .in{transition:none}}' +
     '.card .lb{font:700 11.5px "Libre Franklin",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 14px}.card .fr{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,5vw,38px);line-height:1.2;font-weight:600;margin:0}' +
-    '.card .fr.s{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(21px,3.6vw,26px);font-weight:400;line-height:1.4}.card .bk{display:none}.card.flip .fr{display:none}.card.flip .bk{display:block}' +
+    '.card .fr.s{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(21px,3.6vw,26px);font-weight:400;line-height:1.4}' +
     '.bk .m{font-size:21px;line-height:1.45;margin:0 0 12px}.bk .ok{color:var(--ok);font-weight:600}.bk .ex{font-style:italic;color:var(--muted);margin:0 0 8px}.bk .ar{font:700 11.5px "Libre Franklin",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}' +
     '.card .tap{position:absolute;bottom:12px;left:0;right:0;font:13px "Libre Franklin",system-ui,sans-serif;color:var(--muted)}' +
     '.nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:22px 0 0;font-family:"Libre Franklin",system-ui,sans-serif}.nav button{font:600 15px "Libre Franklin",system-ui,sans-serif;padding:9px 16px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer}' +
     '.nav button.g{background:transparent;color:var(--ink)}.nav button:hover{background:var(--red);border-color:var(--red);color:#fff}.nav .c{font-variant-numeric:tabular-nums;color:var(--muted);min-width:70px;text-align:center}' +
-    '.keys{font:13px "Libre Franklin",system-ui,sans-serif;color:var(--muted);text-align:center;margin:18px 0 0}@media print{.nav,.keys,.tap{display:none}}';
+    '.keys{font:13px "Libre Franklin",system-ui,sans-serif;color:var(--muted);text-align:center;margin:18px 0 0}@media print{.nav,.keys,.tap{display:none}.card .in{transform:none!important}.card .back{display:none}}';
   function deckHtml(title, sub, cards) {
     var json = JSON.stringify(cards).replace(/</g, '\\u003c');
     var js = '(function(){var C=' + json + ',o=C.map(function(_,i){return i}),i=0,el=document.getElementById("card"),cn=document.getElementById("cnt");' +
-      'function show(){var c=C[o[i]];el.classList.remove("flip");el.innerHTML="<p class=lb>"+c.l+"</p><p class=\\"fr"+(c.s?" s":"")+"\\">"+c.f+"</p><div class=bk>"+c.b+"</div><p class=tap>Tap to turn</p>";cn.textContent=(i+1)+" / "+C.length}' +
+      'function show(){var c=C[o[i]];el.classList.add("na");el.classList.remove("flip");el.innerHTML="<div class=in><div class=\\"face front\\"><p class=lb>"+c.l+"</p><p class=\\"fr"+(c.s?" s":"")+"\\">"+c.f+"</p><p class=tap>Tap to turn</p></div><div class=\\"face back\\"><p class=lb>"+c.l+"</p><div class=bk>"+c.b+"</div><p class=tap>Tap to turn back</p></div></div>";void el.offsetWidth;el.classList.remove("na");cn.textContent=(i+1)+" / "+C.length}' +
       'function go(d){i=(i+d+C.length)%C.length;show()}el.addEventListener("click",function(){el.classList.toggle("flip")});' +
       'document.getElementById("prev").onclick=function(){go(-1)};document.getElementById("next").onclick=function(){go(1)};' +
       'document.getElementById("mix").onclick=function(){for(var k=o.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=o[k];o[k]=o[j];o[j]=t}i=0;show()};' +
-      'document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key===" "||e.key==="Enter"){e.preventDefault();el.classList.toggle("flip")}});show()})();';
+      'document.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("button,a,input,select,textarea"))return;if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key===" "||e.key==="Enter"){e.preventDefault();el.classList.toggle("flip")}});show()})();';
     return docHead(title, DECK_CSS) + '<div class="deck"><header><p class="k">LessonMark · flashcards</p><h1>' + esc(title) + '</h1><p class="who">' + esc(sub) + '</p>' + byLine(tname()) + '</header>' +
       '<div class="card" id="card" role="button" tabindex="0" aria-live="polite"></div>' +
       '<div class="nav"><button type="button" class="g" id="prev">← Back</button><span class="c" id="cnt"></span><button type="button" id="next">Next →</button><button type="button" class="g" id="mix">Shuffle</button></div>' +
@@ -808,7 +830,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     $('n-vdeck').textContent = cards.length + ' cards';
   });
   $('dl-gdeck').addEventListener('click', function () {
-    var P = picked(), cards = P.mistakes.filter(function (m) { return kindOf(m.area) === 'g'; }).map(mistakeCard);
+    var P = picked(), cards = P.mistakes.filter(function (m) { return inDeck(kindOf(m.area)); }).map(mistakeCard);
     if (!cards.length) return;
     download(deckHtml('Grammar deck', subLine(P), cards), 'grammar-deck-' + fileTag(P) + '.html');
     $('n-gdeck').textContent = cards.length + ' cards';
@@ -858,7 +880,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
 
   /* ---------- compare ---------- */
   var REPS = [];
-  function readReport(text, name) {
+  function readReport(text) {
     var m = String(text).match(/<script[^>]*id="lessonmark-data"[^>]*>([\s\S]*?)<\/script>/i), j;
     try { j = JSON.parse(m ? m[1] : text); } catch (e) { return null; }
     return j && j.lessonmark && Array.isArray(j.students) ? j : null;
@@ -868,14 +890,17 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     $('c-err').hidden = true;
     each(files, function (f) {
       var r = new FileReader();
+      function done() {
+        if (--left > 0) return;
+        if (bad.length) { $('c-err').textContent = 'Not a LessonMark report, or could not be read: ' + bad.join(', ') + '.'; $('c-err').hidden = false; }
+        drawCompare();
+      }
       r.onload = function () {
-        var d = readReport(r.result, f.name);
+        var d = readReport(r.result);
         if (d) { d._file = f.name; REPS.push(d); } else bad.push(f.name);
-        if (--left === 0) {
-          if (bad.length) { $('c-err').textContent = 'Not a LessonMark report: ' + bad.join(', ') + '.'; $('c-err').hidden = false; }
-          drawCompare();
-        }
+        done();
       };
+      r.onerror = function () { bad.push(f.name); done(); };
       r.readAsText(f, 'utf-8');
     });
   }
@@ -933,7 +958,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     h += '<tr class="tot"><td>Mistakes</td>' + cols.map(function (c) { return '<td>' + c.total + '</td>'; }).join('') + change(cols[0].total, cols[cols.length - 1].total) + '</tr>';
     h += '<tr><td>Different mistakes</td>' + cols.map(function (c) { return '<td>' + c.n + '</td>'; }).join('') + change(cols[0].n, cols[cols.length - 1].n) + '</tr>';
     h += '<tr><td>Words to review</td>' + cols.map(function (c) { return '<td>' + c.words + '</td>'; }).join('') + (many ? '<td></td>' : '') + '</tr>';
-    [['g', 'Grammar'], ['v', 'Vocabulary']].forEach(function (k) {
+    [['g', 'Grammar'], ['v', 'Vocabulary'], ['o', 'Other']].forEach(function (k) {
       var list = used.filter(function (a) { return kindOf(a) === k[0]; });
       if (!list.length) return;
       h += '<tr class="sec"><td colspan="' + (cols.length + 1 + (many ? 1 : 0)) + '">' + k[1] + '</td></tr>';
@@ -949,10 +974,12 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
 
   /* ---------- dropping files ---------- */
   var dragN = 0;
-  document.addEventListener('dragenter', function () { dragN++; if (!$('cmpmode').hidden) $('cdrop').classList.add('over'); });
-  document.addEventListener('dragover', function (e) { e.preventDefault(); });
-  document.addEventListener('dragleave', function () { if (--dragN <= 0) { dragN = 0; $('cdrop').classList.remove('over'); } });
+  function hasFiles(e) { var t = e.dataTransfer && e.dataTransfer.types; return !!t && Array.prototype.indexOf.call(t, 'Files') > -1; }   // dragging text works as usual
+  document.addEventListener('dragenter', function (e) { if (!hasFiles(e)) return; dragN++; if (!$('cmpmode').hidden) $('cdrop').classList.add('over'); });
+  document.addEventListener('dragover', function (e) { if (hasFiles(e)) e.preventDefault(); });
+  document.addEventListener('dragleave', function (e) { if (!hasFiles(e)) return; if (--dragN <= 0) { dragN = 0; $('cdrop').classList.remove('over'); } });
   document.addEventListener('drop', function (e) {
+    if (!hasFiles(e)) return;
     e.preventDefault(); dragN = 0; $('cdrop').classList.remove('over');
     var fs = e.dataTransfer && e.dataTransfer.files; if (!fs || !fs.length) return;
     if (!$('cmpmode').hidden) addFiles(fs); else readTr(fs);
