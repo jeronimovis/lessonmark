@@ -144,6 +144,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
 .rep h2.rn{font-family:var(--head);font-weight:600;font-size:28px;letter-spacing:-.02em;margin:30px 0 2px;padding-top:18px;border-top:3px solid var(--ink)}
 .rep h2.rn small{font-family:var(--ui);font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-left:10px}
 .rep h3{font-family:var(--ui);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:22px 0 8px}
+.rep .tline{font-size:15px;color:var(--muted);margin:0 0 10px}.rep .tline b{color:var(--ink)}
 .rep .sum{font-size:17px;margin:0 0 6px}
 .rep .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
 .rep .tags span{background:var(--slab);border-radius:99px;padding:3px 11px;font-size:14px}
@@ -254,6 +255,9 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
           <p class="note">Your speech is used for context only.</p></div>
         <div class="field"><p class="lbl"><label for="date">Date of the class</label></p>
           <input type="date" id="date"></div>
+        <div class="field full"><p class="lbl"><label for="tname">Teacher name on the exports (optional)</label></p>
+          <input type="text" id="tname" placeholder="e.g. Jerónimo Visñovezky" autocomplete="name">
+          <p class="note">Shown as “Teacher Jerónimo Visñovezky” on the report and the decks. Leave it blank to leave it out.</p></div>
       </div>
     </section>
 
@@ -424,6 +428,11 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   function partCount(t) { return t.split('\n').filter(function (l) { return PART.test(l); }).length; }
   $('teacher').value = load('lm-teacher');
   $('teacher').addEventListener('input', function () { store('lm-teacher', this.value.trim()); showPrompt(); });
+  $('tname').value = load('lm-tname');
+  $('tname').addEventListener('input', function () { store('lm-tname', this.value.trim()); syncTname(); });
+  function tname() { return $('tname').value.replace(/\s+/g, ' ').trim(); }
+  function byLine(name) { return name ? '<p class="by">Teacher <b>' + esc(name) + '</b></p>' : ''; }
+  var MADE = '<p class="made">Made with LessonMark by Jerónimo Visñovezky</p>';
   (function () { var d = new Date(); $('date').value = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })();
   ['level', 'date'].forEach(function (id) { $(id).addEventListener('change', showPrompt); });
   each(document.querySelectorAll('input[name=kind]'), function (r) { r.addEventListener('change', showPrompt); });
@@ -567,13 +576,14 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     st.className = 'status ok';
     st.innerHTML = 'Ready: ' + DATA.students.length + (DATA.students.length === 1 ? ' student' : ' students') + ' · ' + nm + ' mistakes · ' + DATA.taught.length + ' words taught' +
       (r.warns.length ? '<ul>' + r.warns.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '');
-    $('rep').innerHTML = reportBody(DATA, true);
+    $('rep').innerHTML = '<p class="tline" id="tline"></p>' + reportBody(DATA, true); syncTname();
     $('repcard').hidden = $('matcard').hidden = false;
     fillFor();
   }
   $('read').addEventListener('click', readAnswer);
   $('ans').addEventListener('paste', function () { setTimeout(readAnswer, 0); });
 
+  function syncTname() { var el = $('tline'); if (el) { el.innerHTML = tname() ? 'Teacher <b>' + esc(tname()) + '</b>' : ''; el.hidden = !tname(); } }
   /* ---------- the report ---------- */
   function longDate(iso) {
     if (!iso) return '';
@@ -626,7 +636,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     '*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Source Serif 4",Georgia,serif}' +
     '.w{max-width:820px;margin:0 auto;padding:48px 24px 72px}.k{font:700 12.5px/1 "Libre Franklin",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 16px}' +
     'h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(36px,6vw,58px);line-height:1.04;letter-spacing:-.03em;margin:0 0 12px}' +
-    '.who{font:16px "Libre Franklin",system-ui,sans-serif;color:var(--muted);margin:0}header{border-bottom:4px double var(--ink);padding-bottom:24px;margin-bottom:12px}' +
+    '.who{font:16px "Libre Franklin",system-ui,sans-serif;color:var(--muted);margin:0}.by{font:16px "Libre Franklin",system-ui,sans-serif;color:var(--muted);margin:6px 0 0}.by b{color:var(--ink);font-weight:700}header{border-bottom:4px double var(--ink);padding-bottom:24px;margin-bottom:12px}' +
     '.sum{font-size:20px;line-height:1.5;margin:26px 0 0}h3{font:700 12px/1 "Libre Franklin",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:30px 0 12px}' +
     'h2.rn{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:36px;letter-spacing:-.02em;margin:54px 0 0;padding-top:20px;border-top:1px solid var(--ink)}h2.rn small{font:700 14px "Libre Franklin",system-ui,sans-serif;letter-spacing:.1em;color:var(--muted);margin-left:12px}' +
     '.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0}.tags span{font:15px "Libre Franklin",system-ui,sans-serif;border:1px solid var(--rule);padding:3px 12px;border-radius:99px}' +
@@ -652,8 +662,8 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     var title = 'Class report: ' + (whoLine(d) || 'class') + (d.date ? ', ' + longDate(d.date) : '');
     var json = JSON.stringify(d).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     return docHead(title) + '<div class="w"><header><p class="k">LessonMark · class report</p><h1>' + esc(whoLine(d) || 'Class report') + '</h1>' +
-      '<p class="who">' + esc([longDate(d.date), d.kind === 'group' ? 'Group class' : 'Individual class'].filter(Boolean).join(' · ')) + '</p></header>\n' +
-      reportBody(d, false) + '\n<p class="made">Made with LessonMark</p></div>\n' +
+      '<p class="who">' + esc([longDate(d.date), d.kind === 'group' ? 'Group class' : 'Individual class'].filter(Boolean).join(' · ')) + '</p>' + byLine(d.teacher) + '</header>\n' +
+      reportBody(d, false) + '\n' + MADE + '</div>\n' +
       '<' + SC + ' type="application/json" id="lessonmark-data">' + json + '</' + SC + '>\n</body>\n</html>\n';
   }
   function download(html, name) {
@@ -662,6 +672,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   }
   $('dl-rep').addEventListener('click', function () {
     if (!DATA) return;
+    DATA.teacher = tname();
     download(reportHtml(DATA), ['lessonmark-report', DATA.date, slug(whoLine(DATA))].filter(Boolean).join('-') + '.html');
   });
 
@@ -741,10 +752,10 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
       'document.getElementById("prev").onclick=function(){go(-1)};document.getElementById("next").onclick=function(){go(1)};' +
       'document.getElementById("mix").onclick=function(){for(var k=o.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=o[k];o[k]=o[j];o[j]=t}i=0;show()};' +
       'document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key===" "||e.key==="Enter"){e.preventDefault();el.classList.toggle("flip")}});show()})();';
-    return docHead(title, DECK_CSS) + '<div class="deck"><header><p class="k">LessonMark · flashcards</p><h1>' + esc(title) + '</h1><p class="who">' + esc(sub) + '</p></header>' +
+    return docHead(title, DECK_CSS) + '<div class="deck"><header><p class="k">LessonMark · flashcards</p><h1>' + esc(title) + '</h1><p class="who">' + esc(sub) + '</p>' + byLine(tname()) + '</header>' +
       '<div class="card" id="card" role="button" tabindex="0" aria-live="polite"></div>' +
       '<div class="nav"><button type="button" class="g" id="prev">← Back</button><span class="c" id="cnt"></span><button type="button" id="next">Next →</button><button type="button" class="g" id="mix">Shuffle</button></div>' +
-      '<p class="keys">Keyboard: ← → to move, space to turn the card.</p><p class="made">Made with LessonMark</p></div>\n' +
+      '<p class="keys">Keyboard: ← → to move, space to turn the card.</p>' + MADE + '</div>\n' +
       '<' + SC + '>' + js + '</' + SC + '>\n</body>\n</html>\n';
   }
   function subLine(P) { return [P.name || 'Group', longDate(DATA.date)].filter(Boolean).join(' · '); }
@@ -791,7 +802,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   }
   $('cp-hw').addEventListener('click', function () {
     var j = hwJson(picked()); if (!j) return;
-    copyText('```json\n' + JSON.stringify(j, null, 2) + '\n```', function () { flash($('n-hw'), 'Copied · ' + j.exercises.length + (j.exercises.length === 1 ? ' exercise' : ' exercises')); },
+    copyText('```json\n' + JSON.stringify(j, null, 2) + '\n```', function () { flash($('n-hw'), 'Copied · ' + j.exercises.length + (j.exercises.length === 1 ? ' exercise' : ' exercises') + (tname() ? ' · write ' + tname() + ' in HomeworkRender’s “Your name”' : '')); },
       function () { flash($('n-hw'), 'Could not copy.'); });
   });
 
