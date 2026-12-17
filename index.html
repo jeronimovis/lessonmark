@@ -142,6 +142,15 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
 
 /* report preview */
 .rep h2.rn{font-family:var(--head);font-weight:600;font-size:28px;letter-spacing:-.02em;margin:30px 0 2px;padding-top:18px;border-top:3px solid var(--ink)}
+.rep details.stu{border-top:3px solid var(--ink);margin-top:22px}
+.rep details.stu > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 0 4px}
+.rep details.stu > summary::-webkit-details-marker{display:none}
+.rep details.stu > summary:after{content:"";width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin:-6px 4px 0 auto;transition:transform .2s}
+.rep details.stu[open] > summary:after{transform:rotate(-135deg);margin-top:4px}
+.rep details.stu > summary:hover h2.rn{color:var(--red)}
+.rep details.stu h2.rn{margin:0;padding:0;border:0}
+.rep details.stu > summary .peek{font-size:13.5px;color:var(--muted);font-weight:700}
+.rep .sdl{margin:20px 0 6px}
 .rep h2.rn small{font-family:var(--ui);font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-left:10px}
 .rep h3{font-family:var(--ui);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:22px 0 8px}
 .rep .tline{font-size:15px;color:var(--muted);margin:0 0 10px}.rep .tline b{color:var(--ink)}
@@ -178,6 +187,10 @@ dl.wds dd em{display:block;color:var(--ink);opacity:.85}
 .for{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-weight:800;font-size:15.5px}
 .lbl2{font-size:14px;font-weight:800;margin:22px 0 8px}
 .lbl2 span{font-weight:400;color:var(--muted)}
+.lbl2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.allnone{margin-left:auto;display:inline-flex;gap:6px}
+.allnone button{font-family:var(--ui);font-size:12.5px;font-weight:800;border:1.5px solid var(--rule);background:var(--field);color:var(--ink);border-radius:6px;padding:2px 10px;cursor:pointer}
+.allnone button:hover{border-color:var(--accent)}
 .outs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
 @media (max-width:640px){.outs{grid-template-columns:1fr}}
 .out{border:2px solid var(--rule);border-radius:10px;padding:16px 18px;background:var(--field)}
@@ -250,14 +263,11 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
         <div class="field"><p class="lbl"><label for="level">Level</label></p>
           <select id="level"><option value="">Let the AI work it out</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
           <p class="note">With a level, mistakes are judged against it.</p></div>
-        <div class="field"><p class="lbl"><label for="teacher">Your name in the transcript</label></p>
-          <input type="text" id="teacher" list="speakers" placeholder="e.g. Jerónimo Visñovezky"><datalist id="speakers"></datalist>
-          <p class="note">Your speech is used for context only.</p></div>
+        <div class="field"><p class="lbl"><label for="teacher">Your name</label></p>
+          <input type="text" id="teacher" list="speakers" placeholder="e.g. Jero" autocomplete="name"><datalist id="speakers"></datalist>
+          <p class="note">Shown as “Teacher …” on the report and the decks, as you write it. The AI finds you in the transcript even if Zoom shows a longer name. Your speech is used for context only.</p></div>
         <div class="field"><p class="lbl"><label for="date">Date of the class</label></p>
           <input type="date" id="date"></div>
-        <div class="field full"><p class="lbl"><label for="tname">Teacher name on the exports (optional)</label></p>
-          <input type="text" id="tname" placeholder="e.g. Jerónimo Visñovezky" autocomplete="name">
-          <p class="note">Shown as “Teacher Jerónimo Visñovezky” on the report and the decks. Leave it blank to leave it out.</p></div>
       </div>
     </section>
 
@@ -297,9 +307,9 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     <section class="part p5" id="matcard" hidden>
       <h3><span>5</span>Make material</h3>
       <div class="for"><label for="for">Material for</label><select id="for"></select></div>
-      <p class="lbl2">Areas to practise <span>· most frequent first</span></p>
+      <p class="lbl2">Areas to practise <span>· most frequent first</span><span class="allnone"><button type="button" data-all="areas" data-on="1">Select all</button><button type="button" data-all="areas" data-on="0">Clear all</button></span></p>
       <div class="seg" id="areas"></div>
-      <p class="lbl2">Words <span>· from the student and from your teaching</span></p>
+      <p class="lbl2">Words <span>· from the student and from your teaching</span><span class="allnone"><button type="button" data-all="words" data-on="1">Select all</button><button type="button" data-all="words" data-on="0">Clear all</button></span></p>
       <div class="seg" id="words"></div>
       <p class="hint" id="sel-note"></p>
       <div class="outs">
@@ -427,10 +437,8 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   }
   function partCount(t) { return t.split('\n').filter(function (l) { return PART.test(l); }).length; }
   $('teacher').value = load('lm-teacher');
-  $('teacher').addEventListener('input', function () { store('lm-teacher', this.value.trim()); showPrompt(); });
-  $('tname').value = load('lm-tname');
-  $('tname').addEventListener('input', function () { store('lm-tname', this.value.trim()); syncTname(); });
-  function tname() { return $('tname').value.replace(/\s+/g, ' ').trim(); }
+  $('teacher').addEventListener('input', function () { store('lm-teacher', this.value.trim()); showPrompt(); syncTname(); });
+  function tname() { return $('teacher').value.replace(/\s+/g, ' ').trim(); }
   function byLine(name) { return name ? '<p class="by">Teacher <b>' + esc(name) + '</b></p>' : ''; }
   var MADE = '<p class="made">Made with LessonMark by Jerónimo Visñovezky</p>';
   (function () { var d = new Date(); $('date').value = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })();
@@ -460,7 +468,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     P.push(group ? '- A group class with several students. Analyse every student separately.' : '- An individual class with one student.');
     var np = partCount(tr);
     if (np > 1) P.push('- The transcript has ' + np + ' parts, marked "=== Part … ===": recordings of the same ' + (group ? 'group' : 'student') + '. Treat them as one class: count a mistake once for every time it happens in any part.');
-    P.push(t ? '- I am the teacher: ' + t + '. Use my speech only for context: to see what I taught, explained or corrected. Never list my mistakes.'
+    P.push(t ? '- I am the teacher. I wrote my name as "' + t + '". In the transcript my name may look different: a full name, a nickname, a short form or a Zoom account name (for example "Jero" can be "Jerónimo Visñovezky"). Find the speaker who is me, also from who leads the class and corrects the others. Use my speech only for context: to see what I taught, explained or corrected. Never list my mistakes or count me as a student.'
              : '- The teacher is the speaker who leads the class and corrects the others. Use the teacher’s speech only for context. Never list the teacher’s mistakes.');
     P.push(lv ? '- Level: ' + lv + '. Judge the mistakes against this level: list what a ' + lv + ' student should get right. Set each student’s "level" to "' + lv + '".'
               : '- Level: not given. Work out each student’s CEFR level (A1 to C2) from the transcript and judge their mistakes against it.');
@@ -472,7 +480,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     P.push('  - "name": the first name as it appears in the transcript.');
     P.push('  - "level": the CEFR level.');
     P.push('  - "strengths": 2 to 4 specific things the student did well, with short examples from the transcript.');
-    P.push('  - "mistakes": the student’s top 10 mistakes at most, the most frequent and important first. A mistake that happens several times is one entry, and "count" says how many times it happened.');
+    P.push('  - "mistakes": the student’s top 5 mistakes at most, the most frequent and important first. A mistake that happens several times is one entry, and "count" says how many times it happened.');
     P.push('  - "words": the student’s top 10 words and expressions at most: words they needed and didn’t know, used wrongly, or learned in this class.');
     P.push('  - "advice": one or two sentences about what to practise next.');
     P.push('', 'EACH MISTAKE');
@@ -490,6 +498,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     P.push('- Zoom transcripts mishear words. Ignore words that look like transcription errors and list only mistakes the student surely made.');
     P.push('- No pronunciation mistakes: a transcript can’t show them.');
     P.push('- Write in English, in a friendly and honest tone that the students themselves could read. Write about the students in the third person.');
+    P.push('- "summary", "strengths" and "advice" are only about the students’ English: grammar, vocabulary, fluency, and how clearly and logically they explain and connect their ideas. Leave out everything else that happened in the class, such as connection problems, power cuts, arriving late, noise or personal news. Wrong: "She had a power outage, but when she was connected she showed strong vocabulary." Right: "She used precise vocabulary and formed new words correctly, for example \'unreliable\' and \'affordability\'."');
     P.push('- Never invent quotes: every "said" must be in the transcript.');
     P.push('', 'ANSWER FORMAT');
     P.push('Reply with only one JSON object in a code block, with no comments, in this format:');
@@ -555,7 +564,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
         st.mistakes.push(x);
       });
       st.mistakes.sort(function (a, b) { return b.count - a.count; });
-      if (st.mistakes.length > 10) st.mistakes = st.mistakes.slice(0, 10);
+      if (st.mistakes.length > 5) st.mistakes = st.mistakes.slice(0, 5);
       d.students.push(st);
     });
     if (notIn) warns.push(notIn + (notIn === 1 ? ' quote is' : ' quotes are') + ' not word for word in the transcript. They are marked with ⚑ below: check them before you share the report.');
@@ -576,7 +585,8 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     st.className = 'status ok';
     st.innerHTML = 'Ready: ' + DATA.students.length + (DATA.students.length === 1 ? ' student' : ' students') + ' · ' + nm + ' mistakes · ' + DATA.taught.length + ' words taught' +
       (r.warns.length ? '<ul>' + r.warns.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '');
-    $('rep').innerHTML = '<p class="tline" id="tline"></p>' + reportBody(DATA, true); syncTname();
+    $('rep').innerHTML = '<p class="tline" id="tline"></p>' + reportBody(DATA, true, 'page'); syncTname();
+    $('dl-rep').textContent = DATA.students.length > 1 ? 'Download the group report' : 'Download the report';
     $('repcard').hidden = $('matcard').hidden = false;
     fillFor();
   }
@@ -607,13 +617,16 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
       return '<div><dt>' + esc(w.word) + '</dt><dd>' + esc(w.meaning) + (w.example ? '<em>' + esc(w.example) + '</em>' : '') + '</dd></div>';
     }).join('') + '</dl>';
   }
-  function reportBody(d, flags) {
-    var h = [];
+  // mode: 'page' (collapsed, a download button per student), 'group' (collapsed file), 'single' (one student, open)
+  function reportBody(d, flags, mode) {
+    var h = [], fold = mode === 'page' || mode === 'group';
     if (d.summary) h.push('<p class="sum">' + esc(d.summary) + '</p>');
     if (d.topics.length) h.push('<h3>Topics</h3><p class="tags">' + d.topics.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>');
     if (d.taught.length) h.push('<h3>Words from the class</h3>' + wordList(d.taught));
-    d.students.forEach(function (s) {
-      h.push('<h2 class="rn">' + esc(s.name) + (s.level ? '<small>' + esc(s.level) + '</small>' : '') + '</h2>');
+    d.students.forEach(function (s, si) {
+      var head = '<h2 class="rn">' + esc(s.name) + (s.level ? '<small>' + esc(s.level) + '</small>' : '') + '</h2>';
+      var peek = s.mistakes.length + (s.mistakes.length === 1 ? ' mistake' : ' mistakes') + ' · ' + s.words.length + (s.words.length === 1 ? ' word' : ' words');
+      h.push(fold ? '<details class="stu"><summary>' + head + '<span class="peek">' + peek + '</span></summary>' : head);
       if (s.strengths.length) h.push('<h3>What went well</h3><ul class="good">' + s.strengths.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>');
       if (s.mistakes.length) {
         h.push('<h3>Mistakes by area</h3>' + bars(s.mistakes));
@@ -625,6 +638,8 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
       }
       if (s.words.length) h.push('<h3>Words to review</h3>' + wordList(s.words));
       if (s.advice) h.push('<h3>Next step</h3><p class="adv">' + esc(s.advice) + '</p>');
+      if (mode === 'page' && d.students.length > 1) h.push('<p class="sdl"><button type="button" class="btn ghost sm" data-sdl="' + si + '">Download ' + esc(s.name) + '’s report</button></p>');
+      if (fold) h.push('</details>');
     });
     return h.join('\n');
   }
@@ -649,7 +664,10 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     '.adv{border-left:3px solid var(--red);padding:2px 0 2px 16px;margin:0;font-style:italic}' +
     '.tb{position:fixed;top:12px;right:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:6px;padding:6px 10px;font:14px "Libre Franklin",system-ui,sans-serif;cursor:pointer}' +
     '.made{font:12.5px "Libre Franklin",system-ui,sans-serif;letter-spacing:.06em;color:var(--muted);text-align:center;margin-top:56px}' +
-    '@media (max-width:640px){dl.wds{grid-template-columns:1fr}}@media print{.tb{display:none}body{font-size:11pt}.w{padding:0}h2.rn{break-before:page}h2.rn:first-of-type{break-before:auto}}';
+    '@media (max-width:640px){dl.wds{grid-template-columns:1fr}}details.stu{border-top:1px solid var(--ink);margin-top:40px}details.stu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 0 2px}details.stu>summary::-webkit-details-marker{display:none}' +
+    'details.stu>summary:after{content:"";width:11px;height:11px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-6px 4px 0 auto}details.stu[open]>summary:after{transform:rotate(-135deg);margin-top:4px}' +
+    'details.stu h2.rn{margin:0;padding:0;border:0}details.stu>summary:hover h2.rn{color:var(--red)}.peek{font:700 13.5px "Libre Franklin",system-ui,sans-serif;color:var(--muted)}' +
+    '@media print{.tb{display:none}body{font-size:11pt}.w{padding:0}details.stu{break-before:page;border:0}details.stu:first-of-type{break-before:auto}details.stu>summary:after{display:none}}';
   var DOC_FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@400;700&display=swap';
   function docHead(title, extraCss) {
     return '<!doctype html>\n<html lang="en" data-theme="light">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="generator" content="LessonMark 0.1">\n' +
@@ -658,12 +676,13 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
       '<style>' + DOC_CSS + (extraCss || '') + '</style>\n</head>\n<body>\n' +
       '<button class="tb" type="button" onclick="var r=document.documentElement;r.setAttribute(\'data-theme\',r.getAttribute(\'data-theme\')===\'dark\'?\'light\':\'dark\')">Light / dark</button>\n';
   }
-  function reportHtml(d) {
+  function reportHtml(d, mode) {
     var title = 'Class report: ' + (whoLine(d) || 'class') + (d.date ? ', ' + longDate(d.date) : '');
     var json = JSON.stringify(d).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     return docHead(title) + '<div class="w"><header><p class="k">LessonMark · class report</p><h1>' + esc(whoLine(d) || 'Class report') + '</h1>' +
       '<p class="who">' + esc([longDate(d.date), d.kind === 'group' ? 'Group class' : 'Individual class'].filter(Boolean).join(' · ')) + '</p>' + byLine(d.teacher) + '</header>\n' +
-      reportBody(d, false) + '\n' + MADE + '</div>\n' +
+      reportBody(d, false, mode) + '\n' + MADE + '</div>\n' +
+      (mode === 'group' ? '<' + SC + '>(function(){var o=[];addEventListener("beforeprint",function(){document.querySelectorAll("details.stu:not([open])").forEach(function(x){x.open=true;o.push(x)})});addEventListener("afterprint",function(){o.forEach(function(x){x.open=false});o=[]})})();</' + SC + '>\n' : '') +
       '<' + SC + ' type="application/json" id="lessonmark-data">' + json + '</' + SC + '>\n</body>\n</html>\n';
   }
   function download(html, name) {
@@ -673,7 +692,14 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   $('dl-rep').addEventListener('click', function () {
     if (!DATA) return;
     DATA.teacher = tname();
-    download(reportHtml(DATA), ['lessonmark-report', DATA.date, slug(whoLine(DATA))].filter(Boolean).join('-') + '.html');
+    download(reportHtml(DATA, DATA.students.length > 1 ? 'group' : 'single'), ['lessonmark-report', DATA.date, slug(whoLine(DATA))].filter(Boolean).join('-') + '.html');
+  });
+  // One student's report: only that student, without the class summary, topics and class vocabulary
+  $('rep').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-sdl]'); if (!b || !DATA) return;
+    var s = DATA.students[+b.getAttribute('data-sdl')];
+    var d = { lessonmark: 1, date: DATA.date, kind: DATA.kind, level: DATA.level, scope: 'student', summary: '', topics: [], taught: [], students: [s], teacher: tname() };
+    download(reportHtml(d, 'single'), ['lessonmark-report', DATA.date, slug(s.name)].filter(Boolean).join('-') + '.html');
   });
 
   /* ---------- material ---------- */
@@ -729,6 +755,16 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     }).join('');
   }
   $('for').addEventListener('change', fillPicks);
+  $('matcard').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-all]'); if (!b) return;
+    var on = b.getAttribute('data-on') === '1', box = $(b.getAttribute('data-all'));
+    each(box.querySelectorAll('input[type=checkbox]'), function (x) {
+      x.checked = on;
+      var a = x.getAttribute('data-area'), w = x.getAttribute('data-word');
+      if (a != null) ASEL[a] = on; if (w != null) WSEL[w] = on;
+    });
+    refresh();
+  });
   $('areas').addEventListener('change', function (e) { var a = e.target.getAttribute('data-area'); if (a != null) { ASEL[a] = e.target.checked; refresh(); } });
   $('words').addEventListener('change', function (e) { var w = e.target.getAttribute('data-word'); if (w != null) { WSEL[w] = e.target.checked; refresh(); } });
   function forWhom(P) { return P.name || 'the group'; }
