@@ -51,6 +51,7 @@ code{font-size:.88em;background:var(--slab);padding:1px 5px;border-radius:4px}
 .brand i{font-style:normal;color:#ffd27a}
 .sp{flex:1}
 .tool{border:0;border-radius:8px;background:var(--tile);color:var(--tile-ink);box-shadow:0 3px 0 var(--tile-edge);cursor:pointer;height:34px;padding:0 10px;display:flex;align-items:center}
+.tool.help{font-family:var(--ui);font-size:13px;font-weight:800;text-decoration:none}
 .tool:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tile-edge)}
 .tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme=dark] .ic-moon,:root:not([data-theme=dark]) .ic-sun{display:none}
@@ -211,6 +212,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
 <div class="top"><div class="top-in">
   <a class="brand" href="#" aria-label="LessonMark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#b3261e"/><rect x="18" y="18" width="53" height="53" rx="4" fill="#fdf6e3"/><path d="M61.4 56 64.7 57.2V58.3H52.5V57.2L55.7 56.1L54.2 35L44.8 58.5H41.2L31.6 35.1L30.4 56L33.6 57.2V58.3H24.3V57.2L27.6 56L29.2 32.9L25.8 31.6V30.5H35.9L44.6 52.2L53.2 30.5H62.9V31.6L59.6 32.8Z" fill="#b3261e"/><path d="M82.2 21.2H102M82.2 36.8H102M82.2 52.2H102M82.2 67.8H102M21.2 83.2H102M21.2 98.8H46" stroke="#fdf6e3" stroke-width="6.5" stroke-linecap="round" opacity="0.82"/><rect x="53" y="95.55" width="6.5" height="6.5" rx="1" fill="#ffd27a"/><rect x="63" y="95.55" width="6.5" height="6.5" rx="1" fill="#ffd27a" opacity="0.6"/><rect x="73" y="95.55" width="6.5" height="6.5" rx="1" fill="#ffd27a" opacity="0.3"/></svg><span>Lesson<i>Mark</i></span></a>
   <span class="sp"></span>
+  <a class="tool help" href="reference.html">Help</a>
   <button type="button" class="tool" id="theme" title="Switch between light and dark" aria-label="Switch between light and dark">
     <svg class="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
     <svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
