@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="LessonMark 0.1">
+<title>LessonMark</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22120%22 height=%22120%22 rx=%2226%22 fill=%22%23b3261e%22/%3E%3Crect x=%2218%22 y=%2218%22 width=%2253%22 height=%2253%22 rx=%224%22 fill=%22%23fdf6e3%22/%3E%3Cpath d=%22M61.4 56 64.7 57.2V58.3H52.5V57.2L55.7 56.1L54.2 35L44.8 58.5H41.2L31.6 35.1L30.4 56L33.6 57.2V58.3H24.3V57.2L27.6 56L29.2 32.9L25.8 31.6V30.5H35.9L44.6 52.2L53.2 30.5H62.9V31.6L59.6 32.8Z%22 fill=%22%23b3261e%22/%3E%3Cpath d=%22M82.2 21.2H102M82.2 36.8H102M82.2 52.2H102M82.2 67.8H102M21.2 83.2H102M21.2 98.8H46%22 stroke=%22%23fdf6e3%22 stroke-width=%226.5%22 stroke-linecap=%22round%22 opacity=%220.82%22/%3E%3Crect x=%2253%22 y=%2295.55%22 width=%226.5%22 height=%226.5%22 rx=%221%22 fill=%22%23ffd27a%22/%3E%3Crect x=%2263%22 y=%2295.55%22 width=%226.5%22 height=%226.5%22 rx=%221%22 fill=%22%23ffd27a%22 opacity=%220.6%22/%3E%3Crect x=%2273%22 y=%2295.55%22 width=%226.5%22 height=%226.5%22 rx=%221%22 fill=%22%23ffd27a%22 opacity=%220.3%22/%3E%3C/svg%3E">
+<script>
+(function () { var t; try { t = localStorage.getItem('lm-theme'); } catch (e) {} if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bgc:#a3241d; --dot:#b93a31; --bar:rgba(150,32,26,.94);
+  --paper:#ffffff; --slab:#f4eeec; --slab-deep:#e0cfcb; --ink:#2a1e1c; --muted:#76605c; --rule:#ece2df;
+  --accent:#1f3a68; --accent-edge:#0f2142; --accent-soft:#e6ecf6; --field:#fcfaf9; --on-accent:#ffffff; --focus:rgba(31,58,104,.22);
+  --red:#b3261e; --ok:#17683c; --ok-soft:#e5f3ea; --no:#b3261e; --no-soft:#fbe9e7;
+  --tile:#fdf6e3; --tile-edge:#c4b58c; --tile-ink:#2a1e1c; --pen:#2f4f9c;
+  --hd:#fdf3ea; --hd-muted:#f5cdc6; --frame:#d4625a;
+  --c1:#d64545; --c2:#2a9d8f; --c3:#d9a531; --c4:#5b7fd1;
+  --font:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; --head:"Fraunces",Georgia,serif; --ui:var(--font);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bgc:#3a0f0c; --dot:#4f1814; --bar:rgba(48,12,10,.94);
+  --paper:#2a1d1c; --slab:#382826; --slab-deep:#5a4340; --ink:#f4ece9; --muted:#bba7a3; --rule:#45322f;
+  --accent:#9db6ff; --accent-edge:#5a74b8; --accent-soft:#25304a; --field:#231817; --on-accent:#10182a; --focus:rgba(157,182,255,.25);
+  --red:#ff8a7a; --ok:#6fd39a; --ok-soft:#14301f; --no:#ff9488; --no-soft:#3b1d1a;
+  --tile:#efe6cc; --tile-edge:#a89b74;
+  --hd:#f6ebe6; --hd-muted:#cfa59f; --frame:#6e2a24;
+  --c1:#c8544c; --c2:#2f8a7f; --c3:#b88a2c; --c4:#5672b8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;background-color:var(--bgc);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:6px 6px;transition:background-color .25s,color .25s}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+code{font-size:.88em;background:var(--slab);padding:1px 5px;border-radius:4px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--bar);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
+.top-in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:21px;letter-spacing:-.01em;color:var(--hd);text-decoration:none}
+.brand svg{width:34px;height:34px;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.28))}
+.brand i{font-style:normal;color:#ffd27a}
+.sp{flex:1}
+.tool{border:0;border-radius:8px;background:var(--tile);color:var(--tile-ink);box-shadow:0 3px 0 var(--tile-edge);cursor:pointer;height:34px;padding:0 10px;display:flex;align-items:center}
+.tool:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tile-edge)}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .ic-moon,:root:not([data-theme=dark]) .ic-sun{display:none}
+
+/* hero */
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.hero{padding:40px 0 28px}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
+.hero .kicker{color:var(--hd-muted)}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(36px,6vw,56px);line-height:1.1;letter-spacing:-.02em;color:var(--hd);margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:.2em .3em}
+.label{position:relative;display:inline-flex;flex-direction:column;align-items:center;padding:.16em .7em .2em;background:var(--tile);color:var(--tile-ink);border-radius:.5em;border:.05em solid var(--red);box-shadow:0 .07em 0 var(--tile-edge),0 .2em .35em -.1em rgba(0,0,0,.45);transform:rotate(-1.5deg)}
+.label:before{content:"";position:absolute;inset:.08em;border:.02em solid var(--red);opacity:.7;border-radius:.42em;pointer-events:none}
+.label .w{font-size:.8em;letter-spacing:.04em;line-height:1}
+.label .n{display:flex;gap:.3em;align-items:baseline;width:100%;font-family:var(--ui);font-size:.22em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6b6457;margin-top:.35em}
+.label .n i{flex:1;border-bottom:1.5px solid var(--tile-edge);height:.8em}
+.label .n i:before{content:"Zoom, today";font-family:"Caveat",cursive;font-style:normal;font-weight:700;font-size:1.7em;letter-spacing:0;text-transform:none;color:var(--pen);position:relative;top:-.45em;left:.4em}
+.dek{font-size:18px;line-height:1.5;margin:0;max-width:37em;color:var(--hd-muted)}
+
+/* the two tabs */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 30px}
+@media (max-width:600px){.modes{grid-template-columns:1fr}}
+.modes button{position:relative;text-align:left;cursor:pointer;padding:18px 20px 18px 58px;border-radius:12px;border:2px dashed var(--frame);background:none;color:var(--hd-muted);font-family:var(--head);font-size:21px;font-weight:700;line-height:1.2;transition:transform .2s,background .2s,color .2s}
+.modes button:before{content:"";position:absolute;left:18px;top:20px;width:24px;height:24px;border-radius:50%;border:2px solid var(--hd-muted)}
+.modes button:hover{color:var(--hd);border-color:var(--hd-muted)}
+.modes button small{display:block;font-family:var(--ui);font-size:14px;font-weight:400;line-height:1.4;margin-top:5px;opacity:.9}
+.modes button[aria-selected=true]{background:var(--tile);color:var(--tile-ink);border:2px solid var(--tile);transform:rotate(-1.2deg) translateY(-4px);box-shadow:0 5px 0 var(--tile-edge),0 18px 26px -12px rgba(0,0,0,.6)}
+.modes button:nth-child(2)[aria-selected=true]{transform:rotate(1.2deg) translateY(-4px)}
+.modes button[aria-selected=true]:before{content:"\2713";border:0;background:var(--red);color:#fff;font-family:var(--ui);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+@media (prefers-reduced-motion:reduce){.modes button{transition:none}}
+
+/* cards */
+.part,.drop{--c:var(--c1);position:relative;background:var(--paper);border-radius:12px;border-left:8px solid var(--c);padding:22px 24px 26px;box-shadow:0 18px 34px -18px rgba(0,0,0,.65)}
+.part{margin-top:18px}
+.part.p2{--c:var(--c2)} .part.p3{--c:var(--c3)} .part.p4{--c:var(--c4)} .part.p5{--c:var(--c1)}
+.part > h3{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0 0 16px}
+.part > h3 span{font-size:13px;font-weight:700;line-height:1.5;color:#fff;background:var(--c);border-radius:99px;padding:2px 11px;font-variant-numeric:lining-nums}
+@media (max-width:560px){.part,.drop{padding:18px 16px 20px;border-left-width:6px}}
+.drop{text-align:center;padding:30px 26px 26px}
+.drop.over{background:var(--accent-soft)}
+.drop h2{font-family:var(--head);font-weight:600;font-size:28px;letter-spacing:-.02em;margin:0 0 10px}
+.drop p{margin:0 0 14px}
+
+textarea{display:block;width:100%;min-height:150px;padding:10px 12px;border:2px solid var(--rule);border-radius:8px;background:var(--field);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.5;resize:vertical;margin:0 0 12px}
+#tr{min-height:220px}
+.small{font-size:14px;color:var(--muted)}
+.btn{font-family:var(--ui);font-size:15px;font-weight:800;padding:10px 18px;border:2px solid var(--accent);border-radius:8px;background:var(--accent);color:var(--on-accent);box-shadow:0 4px 0 var(--accent-edge);cursor:pointer;transition:transform .12s,filter .12s;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-edge)}
+.btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--rule);box-shadow:none}
+.btn.ghost:hover{border-color:var(--accent);filter:none}
+.btn.ghost:active{transform:translateY(1px)}
+.btn:disabled,.btn:disabled:hover{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.btn.big{font-size:16.5px;padding:12px 26px}
+.btn.sm{font-size:13.5px;padding:6px 12px;box-shadow:none}
+select,input[type=text],input[type=date]{border:2px solid var(--rule);border-radius:8px;background:var(--field);color:var(--ink);padding:9px 12px;font-family:var(--ui);font-size:16px;outline:none}
+select{-webkit-appearance:none;appearance:none;padding-right:38px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%2376605c' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--focus);outline:none}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0;max-width:44em;line-height:1.55}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:20px 30px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+.field > p.lbl{font-size:14px;font-weight:800;color:var(--ink);margin:0 0 8px}
+.field input,.field select{width:100%}
+.field .note{font-size:13.5px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:15px;padding:7px 13px;border:2px solid var(--rule);border-radius:8px;background:var(--field)}
+.chk input{margin:0;width:17px;height:17px;accent-color:var(--accent);flex:none}
+.chk:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--field))}
+.chk b{font-weight:800;color:var(--muted);font-size:13px}
+.chk.k-v:has(input:checked){border-color:var(--c2);background:color-mix(in srgb,var(--c2) 12%,var(--field))}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:24px 0 0;padding-top:20px;border-top:2px dashed var(--rule)}
+.go.flat{margin:0;padding:0;border:0}
+.ais{display:flex;flex-wrap:wrap;gap:8px}
+.ais .btn{font-size:14px;padding:5px 12px;background:var(--slab);color:var(--ink);border:2px solid transparent;border-radius:6px;box-shadow:none}
+.ais .btn:hover{border-color:var(--accent);filter:none}
+.ais .btn:after{content:" \2197";color:var(--muted);font-weight:600}
+details.prompt{margin:18px 0 0;font-size:14px}
+details.prompt summary{cursor:pointer;color:var(--accent);font-weight:700}
+details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;background:var(--slab);border-radius:8px;padding:14px 16px;max-height:420px;overflow:auto;margin:10px 0 0}
+.status{font-size:15px;margin:12px 0 0;line-height:1.5}
+.status.ok{color:var(--ok)} .status.bad{color:var(--no)}
+.status ul{margin:6px 0 0;padding-left:1.2em;color:var(--muted);font-size:14px}
+#ans{min-height:150px}
+.stats{font-size:14px;color:var(--muted);margin:-4px 0 0}
+.stats b{color:var(--ink)}
+.made{font-size:13px;letter-spacing:.06em;color:var(--hd-muted);text-align:center;margin:56px 0 0}
+.credit{font-size:12px;color:var(--hd-muted);text-align:center;margin:6px 0 0;opacity:.85}
+
+/* report preview */
+.rep h2.rn{font-family:var(--head);font-weight:600;font-size:28px;letter-spacing:-.02em;margin:30px 0 2px;padding-top:18px;border-top:3px solid var(--ink)}
+.rep h2.rn small{font-family:var(--ui);font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-left:10px}
+.rep h3{font-family:var(--ui);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:22px 0 8px}
+.rep .sum{font-size:17px;margin:0 0 6px}
+.rep .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.rep .tags span{background:var(--slab);border-radius:99px;padding:3px 11px;font-size:14px}
+.rep ul.good{margin:0;padding-left:1.2em}
+.rep ul.good li{margin:3px 0}
+.bars{display:grid;grid-template-columns:minmax(120px,190px) 1fr 34px;gap:6px 12px;align-items:center;font-size:14.5px}
+.bars .t{height:12px;background:var(--slab);border-radius:99px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--red);border-radius:99px}
+.bars .t i.v{background:var(--c2)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+ol.mis{list-style:none;padding:0;margin:0;counter-reset:m}
+ol.mis > li{counter-increment:m;position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--rule)}
+ol.mis > li:before{content:counter(m);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.mis .said{color:var(--muted);font-style:italic;margin:0 0 4px}
+.mis .fx{margin:0}
+.mis .fx s{color:var(--no);text-decoration-thickness:1.5px}
+.mis .fx ins{color:var(--ok);text-decoration:none;font-weight:700}
+.mis .why{font-size:14px;color:var(--muted);margin:4px 0 0}
+.mis .meta{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:5px 0 0}
+.mis .meta .x{color:var(--red)}
+.mis .flag{color:var(--c3);font-weight:800}
+dl.wds{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin:0}
+@media (max-width:640px){dl.wds{grid-template-columns:1fr}}
+dl.wds > div{padding:8px 0;border-bottom:1px solid var(--rule)}
+dl.wds dt{font-weight:800}
+dl.wds dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
+dl.wds dd em{display:block;color:var(--ink);opacity:.85}
+.rep .adv{background:var(--slab);border-left:5px solid var(--red);border-radius:8px;padding:10px 14px;margin:0}
+
+/* material */
+.for{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-weight:800;font-size:15.5px}
+.lbl2{font-size:14px;font-weight:800;margin:22px 0 8px}
+.lbl2 span{font-weight:400;color:var(--muted)}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media (max-width:640px){.outs{grid-template-columns:1fr}}
+.out{border:2px solid var(--rule);border-radius:10px;padding:16px 18px;background:var(--field)}
+.out h4{font-family:var(--head);font-weight:600;font-size:20px;margin:0 0 4px}
+.out p{font-size:14px;color:var(--muted);margin:0 0 12px;line-height:1.45}
+.out .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.out .done{font-size:13.5px;color:var(--ok);font-weight:700}
+.wdf{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:0 0 4px}
+.wdf span{font-size:13.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* compare */
+.loaded{list-style:none;padding:0;margin:14px 0 0;text-align:left}
+.loaded li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.loaded li b{font-family:var(--head);font-weight:600}
+.loaded li span{color:var(--muted);font-size:14px;flex:1}
+.loaded button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:4px 8px;border-radius:6px}
+.loaded button:hover{background:var(--slab);color:var(--no)}
+.cmp-wrap{overflow-x:auto;margin-top:16px}
+table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
+.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.cmp th:first-child,.cmp td:first-child{text-align:left;white-space:normal}
+.cmp thead th{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink)}
+.cmp tr.sec td{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red);padding-top:16px}
+.cmp tr.tot td{font-weight:800}
+.cmp .cell{display:inline-flex;align-items:center;gap:7px}
+.cmp .cell i{display:inline-block;height:8px;background:var(--red);border-radius:99px;opacity:.75}
+.cmp .cell i.v{background:var(--c2)}
+.cmp .up{color:var(--no);font-weight:800} .cmp .dn{color:var(--ok);font-weight:800} .cmp .eq{color:var(--muted)}
+.toast{font-size:13.5px;color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <a class="brand" href="#" aria-label="LessonMark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#b3261e"/><rect x="18" y="18" width="53" height="53" rx="4" fill="#fdf6e3"/><path d="M61.4 56 64.7 57.2V58.3H52.5V57.2L55.7 56.1L54.2 35L44.8 58.5H41.2L31.6 35.1L30.4 56L33.6 57.2V58.3H24.3V57.2L27.6 56L29.2 32.9L25.8 31.6V30.5H35.9L44.6 52.2L53.2 30.5H62.9V31.6L59.6 32.8Z" fill="#b3261e"/><path d="M82.2 21.2H102M82.2 36.8H102M82.2 52.2H102M82.2 67.8H102M21.2 83.2H102M21.2 98.8H46" stroke="#fdf6e3" stroke-width="6.5" stroke-linecap="round" opacity="0.82"/><rect x="53" y="95.55" width="6.5" height="6.5" rx="1" fill="#ffd27a"/><rect x="63" y="95.55" width="6.5" height="6.5" rx="1" fill="#ffd27a" opacity="0.6"/><rect x="73" y="95.55" width="6.5" height="6.5" rx="1" fill="#ffd27a" opacity="0.3"/></svg><span>Lesson<i>Mark</i></span></a>
+  <span class="sp"></span>
+  <button type="button" class="tool" id="theme" title="Switch between light and dark" aria-label="Switch between light and dark">
+    <svg class="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+    <svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></div>
+
+<main>
+  <header class="hero">
+    <p class="kicker">From class transcript to practice</p>
+    <h1><span>Let’s mark</span> <span class="label"><span class="w">the class</span><span class="n">Class<i></i></span></span></h1>
+    <p class="dek">Paste a Zoom transcript. A free AI finds the topics, the words you taught and each student’s mistakes. Then make a report, flashcard decks, homework or a game, with the mistakes first.</p>
+  </header>
+
+  <div class="modes" role="tablist">
+    <button type="button" role="tab" id="t-new" aria-selected="true">New report<small>One transcript, one prompt, for one student or a whole group.</small></button>
+    <button type="button" role="tab" id="t-cmp" aria-selected="false">Compare reports<small>Open saved reports and see how the mistakes change. No AI needed.</small></button>
+  </div>
+
+  <!-- ========== NEW REPORT ========== -->
+  <div id="newmode">
+    <section class="part" style="margin-top:0">
+      <h3><span>1</span>The class</h3>
+      <textarea id="tr" spellcheck="false" aria-label="Class transcript" placeholder="Paste the Zoom transcript here, or drop one or more .vtt or .txt files on this page."></textarea>
+      <div class="go flat" style="margin-bottom:14px">
+        <button type="button" class="btn ghost sm" id="tr-file">Add transcript files</button>
+        <button type="button" class="btn ghost sm" id="tr-clear">Clear</button>
+        <p class="stats" id="tr-stats" style="margin:0"></p>
+      </div>
+      <input type="file" id="fi" accept=".txt,.vtt,.srt,.md,text/plain,text/vtt" multiple hidden>
+      <p class="hint" style="margin:-6px 0 16px">You can add several transcripts of the same student or group, for example one class saved in parts. They go into one report, in order of file name.</p>
+      <div class="opts">
+        <div class="field"><p class="lbl">Class</p>
+          <div class="seg"><label class="chk"><input type="radio" name="kind" value="individual" checked><span>Individual</span></label>
+          <label class="chk"><input type="radio" name="kind" value="group"><span>Group</span></label></div></div>
+        <div class="field"><p class="lbl"><label for="level">Level</label></p>
+          <select id="level"><option value="">Let the AI work it out</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
+          <p class="note">With a level, mistakes are judged against it.</p></div>
+        <div class="field"><p class="lbl"><label for="teacher">Your name in the transcript</label></p>
+          <input type="text" id="teacher" list="speakers" placeholder="e.g. Jerónimo Visñovezky"><datalist id="speakers"></datalist>
+          <p class="note">Your speech is used for context only.</p></div>
+        <div class="field"><p class="lbl"><label for="date">Date of the class</label></p>
+          <input type="date" id="date"></div>
+      </div>
+    </section>
+
+    <section class="part p2">
+      <h3><span>2</span>Copy the prompt</h3>
+      <p class="hint" style="margin:0 0 16px">Each AI button copies the prompt and opens that AI in a new tab. The AI answers with a block of text in curly brackets, called JSON.</p>
+      <div class="go flat">
+        <button type="button" class="btn big" id="copy">Copy prompt</button>
+        <span class="ais" id="ais">
+          <a class="btn ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>
+          <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+          <a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
+          <a class="btn ghost" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
+          <a class="btn ghost" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot</a>
+        </span>
+      </div>
+      <p class="small" id="copied" style="margin:12px 0 0">Long classes make long prompts. Gemini and Claude handle them best.</p>
+      <details class="prompt"><summary>See the prompt</summary><pre id="prompt"></pre></details>
+    </section>
+
+    <section class="part p3">
+      <h3><span>3</span>Paste the AI’s answer</h3>
+      <textarea id="ans" spellcheck="false" aria-label="The AI’s answer" placeholder="Paste the whole answer here. The page finds the JSON in it."></textarea>
+      <button type="button" class="btn ghost" id="read">Read the answer</button>
+      <div class="status" id="status" aria-live="polite"></div>
+    </section>
+
+    <section class="part p4" id="repcard" hidden>
+      <h3><span>4</span>The report</h3>
+      <div class="rep" id="rep"></div>
+      <div class="go">
+        <button type="button" class="btn big" id="dl-rep">Download the report</button>
+        <span class="small">An HTML page you can print or keep. Open it later in <b>Compare reports</b>.</span>
+      </div>
+    </section>
+
+    <section class="part p5" id="matcard" hidden>
+      <h3><span>5</span>Make material</h3>
+      <div class="for"><label for="for">Material for</label><select id="for"></select></div>
+      <p class="lbl2">Areas to practise <span>· most frequent first</span></p>
+      <div class="seg" id="areas"></div>
+      <p class="lbl2">Words <span>· from the student and from your teaching</span></p>
+      <div class="seg" id="words"></div>
+      <p class="hint" id="sel-note"></p>
+      <div class="outs">
+        <div class="out"><h4>Vocabulary deck</h4><p>Flashcards of the words, with a meaning and an example on the back.</p>
+          <div class="row"><button type="button" class="btn sm" id="dl-vdeck">Download</button><span class="done" id="n-vdeck"></span></div></div>
+        <div class="out"><h4>Grammar deck</h4><p>Flashcards of the mistakes: the sentence on the front, the fix and the rule on the back.</p>
+          <div class="row"><button type="button" class="btn sm" id="dl-gdeck">Download</button><span class="done" id="n-gdeck"></span></div></div>
+        <div class="out"><h4>Homework</h4><p>For HomeworkRender. Paste it in <b>Write new exercises</b>, step 3 “Paste the AI’s answer”.</p>
+          <div class="row"><button type="button" class="btn sm" id="cp-hw">Copy for HomeworkRender</button><span class="done" id="n-hw"></span></div></div>
+        <div class="out"><h4>Game</h4><p>For WordDealer. Copy each line into the matching box.</p>
+          <div class="wdf" id="wdf"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== COMPARE ========== -->
+  <div id="cmpmode" hidden>
+    <div class="drop" id="cdrop">
+      <h2>Open LessonMark reports</h2>
+      <p>Drag report files onto this page, or:</p>
+      <p><button type="button" class="btn" id="c-choose">Choose reports</button></p>
+      <p class="small">Choose several at once. Reports stay on this page until you reload it.</p>
+      <ul class="loaded" id="c-list"></ul>
+      <p class="status bad" id="c-err" hidden></p>
+    </div>
+    <input type="file" id="cfi" accept=".html,.htm,.json" multiple hidden>
+    <section class="part p2" id="c-res" hidden>
+      <h3><span>✓</span>Compare</h3>
+      <div class="for"><label for="c-who">Student</label><select id="c-who"></select></div>
+      <div class="cmp-wrap"><table class="cmp" id="c-table"></table></div>
+      <p class="hint">Numbers count every time a mistake happened. In the last column, ▼ means fewer mistakes than in the first report.</p>
+    </section>
+  </div>
+
+  <p class="made">LessonMark · a sibling of LessonRender, HomeworkRender and WordDealer</p>
+  <p class="credit">By Jerónimo Visñovezky</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function one(t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); }
+  function each(l, f) { Array.prototype.forEach.call(l, f); }
+  function store(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+
+  /* ---------- theme, mode ---------- */
+  $('theme').addEventListener('click', function () {
+    var d = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', d); store('lm-theme', d);
+  });
+  function setMode(m) {
+    var c = m === 'cmp';
+    $('t-new').setAttribute('aria-selected', c ? 'false' : 'true'); $('t-cmp').setAttribute('aria-selected', c ? 'true' : 'false');
+    $('newmode').hidden = c; $('cmpmode').hidden = !c; store('lm-mode', c ? 'cmp' : '');
+    if (c) drawCompare();
+  }
+  $('t-new').addEventListener('click', function () { setMode('new'); });
+  $('t-cmp').addEventListener('click', function () { setMode('cmp'); });
+
+  /* ---------- areas: a fixed list, so reports can be compared ---------- */
+  var GRAM = ['Verb tenses', 'Verb forms', 'Subject-verb agreement', 'Articles', 'Prepositions', 'Pronouns', 'Plurals and countable nouns', 'Word order',
+    'Questions', 'Conditionals', 'Modal verbs', 'Comparatives', 'Gerunds and infinitives', 'Passive voice', 'Linking words'];
+  var VOC = ['Word choice', 'Collocations', 'False friends', 'Word form', 'Phrasal verbs', 'Spanish words'];
+  var AREAS = GRAM.concat(VOC, ['Other']);
+  function kindOf(a) { return VOC.indexOf(a) > -1 ? 'v' : 'g'; }
+  function areaOf(a) {
+    a = one(a).toLowerCase().replace(/[–—]/g, '-');
+    if (!a) return 'Other';
+    var hit = AREAS.filter(function (x) { return x.toLowerCase() === a; })[0];
+    if (hit) return hit;
+    hit = AREAS.filter(function (x) { var k = x.toLowerCase(); return a.indexOf(k) > -1 || k.indexOf(a) > -1; })[0];
+    return hit || 'Other';
+  }
+
+  /* ---------- the transcript ---------- */
+  function cleanTranscript(t) {
+    return String(t || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n').filter(function (l) {
+      var s = l.trim();
+      if (/^WEBVTT/i.test(s) || /^\d+$/.test(s)) return false;
+      if (/^\d{1,2}:\d{2}(:\d{2})?([.,]\d+)?\s*-->/.test(s)) return false;
+      return true;
+    }).map(function (l) { return l.replace(/^\s*\[?\d{1,2}:\d{2}(:\d{2})?\]?\s+/, ''); })
+      .join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  var SPK = /^\s*([A-ZÁÉÍÓÚÑÜ][^:\n]{0,40}?):\s+\S/;
+  function speakers(t) {
+    var c = {};
+    t.split('\n').forEach(function (l) { var m = l.match(SPK); if (m && !/\d{2}/.test(m[1])) c[m[1].trim()] = (c[m[1].trim()] || 0) + 1; });
+    return Object.keys(c).map(function (k) { return [k, c[k]]; }).filter(function (x) { return x[1] > 1; }).sort(function (a, b) { return b[1] - a[1]; });
+  }
+  function trStats() {
+    var t = cleanTranscript($('tr').value), w = (t.match(/\S+/g) || []).length;
+    if (!w) { $('tr-stats').textContent = ''; $('speakers').innerHTML = ''; return; }
+    var sp = speakers(t);
+    $('speakers').innerHTML = sp.map(function (s) { return '<option value="' + esc(s[0]) + '">'; }).join('');
+    var np = partCount(t);
+    $('tr-stats').innerHTML = (np > 1 ? '<b>' + np + '</b> parts · ' : '') + '<b>' + w.toLocaleString('en') + '</b> words' + (sp.length ? ' · speakers: ' + sp.slice(0, 8).map(function (s) { return esc(s[0]) + ' (' + s[1] + ')'; }).join(', ') : '');
+  }
+  $('tr').addEventListener('input', function () { trStats(); showPrompt(); });
+  $('tr-file').addEventListener('click', function () { $('fi').click(); });
+  $('fi').addEventListener('change', function () { if (this.files && this.files.length) readTr(this.files); this.value = ''; });
+  $('tr-clear').addEventListener('click', function () { $('tr').value = ''; trStats(); showPrompt(); $('tr').focus(); });
+  // Several files: read them all, sort by name (Zoom names files by date), add each as a part after what is already in the box
+  var PART = /^=== Part (\d+)/;
+  function readTr(files) {
+    var list = Array.prototype.slice.call(files).sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); }), out = [], left = list.length;
+    list.forEach(function (f, i) {
+      var r = new FileReader();
+      r.onload = function () { out[i] = { name: f.name, text: cleanTranscript(String(r.result)) }; if (--left === 0) addParts(out); };
+      r.readAsText(f, 'utf-8');
+    });
+  }
+  function addParts(parts) {
+    var cur = $('tr').value.trim(), n = 0;
+    cur.split('\n').forEach(function (l) { var m = l.match(PART); if (m) n = Math.max(n, +m[1]); });
+    if (cur && !n && (parts.length || 0)) { cur = '=== Part 1 ===\n' + cleanTranscript(cur); n = 1; }
+    var add = parts.length === 1 && !cur ? [parts[0].text]
+      : parts.map(function (p) { return '=== Part ' + (++n) + ': ' + p.name + ' ===\n' + p.text; });
+    $('tr').value = (cur ? cur + '\n\n' : '') + add.join('\n\n');
+    trStats(); showPrompt();
+  }
+  function partCount(t) { return t.split('\n').filter(function (l) { return PART.test(l); }).length; }
+  $('teacher').value = load('lm-teacher');
+  $('teacher').addEventListener('input', function () { store('lm-teacher', this.value.trim()); showPrompt(); });
+  (function () { var d = new Date(); $('date').value = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })();
+  ['level', 'date'].forEach(function (id) { $(id).addEventListener('change', showPrompt); });
+  each(document.querySelectorAll('input[name=kind]'), function (r) { r.addEventListener('change', showPrompt); });
+  function kind() { return document.querySelector('input[name=kind]:checked').value; }
+
+  /* ---------- the prompt ---------- */
+  var EXAMPLE = JSON.stringify({
+    summary: 'Regi talked about her new job at an architecture studio and her plans for a trip to Japan. She spoke fluently and asked good questions.',
+    topics: ['her new job', 'a trip to Japan'],
+    taught: [{ word: 'to settle in', meaning: 'to start to feel comfortable in a new place or job', example: 'It took me a few weeks to settle in at the new studio.' }],
+    students: [{
+      name: 'Regi', level: 'C1',
+      strengths: ['She uses linking words well to tell a story: "first of all", "in the end".', 'Her questions are natural and correct.'],
+      mistakes: [{ said: 'I am working there since March and I like it a lot', wrong: 'I am working there since March.', correct: ['I have been working there since March.', "I've been working there since March."],
+        area: 'Verb tenses', why: 'With "since" and "for", use the present perfect continuous for something that started in the past and continues now.', count: 3 }],
+      words: [{ word: 'itinerary', meaning: 'a plan of a journey, with the places you will visit', example: 'Our itinerary includes three days in Kyoto.' }],
+      advice: 'Practise the present perfect with "since" and "for" when you talk about your job.'
+    }]
+  }, null, 2);
+  function makePrompt() {
+    var lv = $('level').value, t = $('teacher').value.trim(), group = kind() === 'group', tr = cleanTranscript($('tr').value);
+    var P = [];
+    P.push('You are an experienced teacher of English as a foreign language. Below is the transcript of one of my online English classes on Zoom. Analyse the students’ spoken English and reply with one JSON object.');
+    P.push('', 'THE CLASS');
+    P.push(group ? '- A group class with several students. Analyse every student separately.' : '- An individual class with one student.');
+    var np = partCount(tr);
+    if (np > 1) P.push('- The transcript has ' + np + ' parts, marked "=== Part … ===": recordings of the same ' + (group ? 'group' : 'student') + '. Treat them as one class: count a mistake once for every time it happens in any part.');
+    P.push(t ? '- I am the teacher: ' + t + '. Use my speech only for context: to see what I taught, explained or corrected. Never list my mistakes.'
+             : '- The teacher is the speaker who leads the class and corrects the others. Use the teacher’s speech only for context. Never list the teacher’s mistakes.');
+    P.push(lv ? '- Level: ' + lv + '. Judge the mistakes against this level: list what a ' + lv + ' student should get right. Set each student’s "level" to "' + lv + '".'
+              : '- Level: not given. Work out each student’s CEFR level (A1 to C2) from the transcript and judge their mistakes against it.');
+    P.push('', 'WHAT TO FIND');
+    P.push('- "summary": 2 or 3 sentences about the class: what the students talked about and how it went.');
+    P.push('- "topics": 2 to 8 short phrases with the topics of the conversation.');
+    P.push('- "taught": up to 15 words and expressions the teacher taught, explained or corrected in class. Leave it empty if there are none.');
+    P.push('- "students": one entry per student, with:');
+    P.push('  - "name": the first name as it appears in the transcript.');
+    P.push('  - "level": the CEFR level.');
+    P.push('  - "strengths": 2 to 4 specific things the student did well, with short examples from the transcript.');
+    P.push('  - "mistakes": the student’s top 10 mistakes at most, the most frequent and important first. A mistake that happens several times is one entry, and "count" says how many times it happened.');
+    P.push('  - "words": the student’s top 10 words and expressions at most: words they needed and didn’t know, used wrongly, or learned in this class.');
+    P.push('  - "advice": one or two sentences about what to practise next.');
+    P.push('', 'EACH MISTAKE');
+    P.push('- "said": the student’s words copied exactly from the transcript, at most 25 words.');
+    P.push('- "wrong": one short sentence with this mistake and no other mistakes (correct anything else in it).');
+    P.push('- "correct": a list with the corrected sentence first, then any other natural correct versions (for example with contractions).');
+    P.push('- "area": exactly one of: ' + AREAS.join(', ') + '.');
+    P.push('- "why": one short, clear explanation for the student.');
+    P.push('- "count": how many times the student made this mistake in the class.');
+    P.push('', 'EACH WORD (in "taught" and in "words")');
+    P.push('- "word": the word or expression, in its base form.');
+    P.push('- "meaning": a short, simple definition in English.');
+    P.push('- "example": a natural sentence that contains the word exactly as written in "word".');
+    P.push('', 'RULES');
+    P.push('- Zoom transcripts mishear words. Ignore words that look like transcription errors and list only mistakes the student surely made.');
+    P.push('- No pronunciation mistakes: a transcript can’t show them.');
+    P.push('- Write in English, in a friendly and honest tone that the students themselves could read. Write about the students in the third person.');
+    P.push('- Never invent quotes: every "said" must be in the transcript.');
+    P.push('', 'ANSWER FORMAT');
+    P.push('Reply with only one JSON object in a code block, with no comments, in this format:');
+    P.push('```json', EXAMPLE, '```');
+    P.push('', 'THE TRANSCRIPT');
+    P.push('"""', tr || '[paste the transcript here]', '"""');
+    return P.join('\n');
+  }
+  function showPrompt() { $('prompt').textContent = makePrompt(); }
+  showPrompt();
+  var TIP = $('copied').textContent, tipT = 0;
+  function flash(el, msg, back) { el.textContent = msg; clearTimeout(el._t); el._t = setTimeout(function () { el.textContent = back || ''; }, 6000); }
+  function copyText(t, ok, bad) {
+    function byHand() {
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) ok(); else throw 0; } catch (e) { bad(); }
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, byHand); else byHand();
+  }
+  function copyPrompt(where) {
+    if (!cleanTranscript($('tr').value)) { flash($('copied'), 'Paste the transcript in step 1 first.', TIP); return; }
+    copyText(makePrompt(), function () { flash($('copied'), where ? 'Copied. Paste it into ' + where + ' (Ctrl+V, or ⌘V on a Mac).' : 'Copied. Paste it into your AI chat.', TIP); },
+      function () { flash($('copied'), 'Could not copy. Open “See the prompt” and copy it from there.', TIP); });
+  }
+  $('copy').addEventListener('click', function () { copyPrompt(''); });
+  $('ais').addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a) copyPrompt(a.textContent.trim()); });
+
+  /* ---------- reading the answer ---------- */
+  function findJson(t) {
+    t = String(t || '');
+    var fence = t.match(/```(?:json)?\s*\n([\s\S]*?)```/i);
+    if (fence && fence[1].indexOf('{') > -1) { try { return findJson(fence[1].replace(/```/g, '')); } catch (e) {} }
+    var a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a < 0 || b < a) throw new Error('none');
+    var s = t.slice(a, b + 1);
+    try { return JSON.parse(s); } catch (e) {
+      var s1 = s.replace(/,\s*([}\]])/g, '$1');
+      try { return JSON.parse(s1); } catch (e2) { return JSON.parse(s1.replace(/[“”]/g, '"')); }
+    }
+  }
+  function arr(x) { return Array.isArray(x) ? x : x == null || x === '' ? [] : [x]; }
+  function word(w) {
+    if (typeof w === 'string') w = { word: w };
+    return w && one(w.word) ? { word: one(w.word), meaning: one(w.meaning), example: one(w.example) } : null;
+  }
+  function flatTxt(s) { s = String(s || '').toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return s.replace(/[‘’]/g, "'").replace(/[^a-z0-9']+/g, ' ').trim(); }
+  function normalise(j, info) {
+    var warns = [], trf = flatTxt(cleanTranscript($('tr').value)), notIn = 0;
+    var d = { lessonmark: 1, date: info.date, kind: info.kind, level: info.level, summary: one(j.summary), topics: arr(j.topics).map(one).filter(Boolean),
+      taught: arr(j.taught).map(word).filter(Boolean), students: [] };
+    arr(j.students).forEach(function (s, si) {
+      if (!s || typeof s !== 'object') return;
+      var st = { name: one(s.name) || 'Student ' + (si + 1), level: one(s.level) || info.level, strengths: arr(s.strengths).map(one).filter(Boolean),
+        mistakes: [], words: arr(s.words).map(word).filter(Boolean).slice(0, 10), advice: one(s.advice) };
+      arr(s.mistakes).forEach(function (m) {
+        if (!m || typeof m !== 'object') return;
+        var c = arr(m.correct).map(one).filter(Boolean), w = one(m.wrong) || one(m.said);
+        if (!w || !c.length) return;
+        var x = { said: one(m.said), wrong: w, correct: c, area: areaOf(m.area), why: one(m.why), count: Math.max(1, parseInt(m.count, 10) || 1) };
+        if (trf && x.said && trf.indexOf(flatTxt(x.said)) < 0) { x.check = 1; notIn++; }
+        st.mistakes.push(x);
+      });
+      st.mistakes.sort(function (a, b) { return b.count - a.count; });
+      if (st.mistakes.length > 10) st.mistakes = st.mistakes.slice(0, 10);
+      d.students.push(st);
+    });
+    if (notIn) warns.push(notIn + (notIn === 1 ? ' quote is' : ' quotes are') + ' not word for word in the transcript. They are marked with ⚑ below: check them before you share the report.');
+    if (info.kind === 'individual' && d.students.length > 1) warns.push('The AI found ' + d.students.length + ' students in an individual class. Check that your name in step 1 is right.');
+    return { data: d, warns: warns };
+  }
+  var DATA = null;
+  function readAnswer() {
+    var st = $('status'), t = $('ans').value;
+    DATA = null; $('repcard').hidden = $('matcard').hidden = true;
+    if (!t.trim()) { st.className = 'status bad'; st.textContent = 'The box is empty. Paste the AI’s answer first.'; return; }
+    var j;
+    try { j = findJson(t); } catch (e) { st.className = 'status bad'; st.textContent = 'This answer has no JSON the page can read. Ask the AI: “Send only the JSON, in one code block.” Then paste its new answer.'; return; }
+    var r = normalise(j, { date: $('date').value, kind: kind(), level: $('level').value });
+    if (!r.data.students.length) { st.className = 'status bad'; st.textContent = 'This answer has no students in it. Ask the AI to follow the answer format in the prompt.'; return; }
+    DATA = r.data;
+    var nm = DATA.students.reduce(function (s, x) { return s + x.mistakes.length; }, 0);
+    st.className = 'status ok';
+    st.innerHTML = 'Ready: ' + DATA.students.length + (DATA.students.length === 1 ? ' student' : ' students') + ' · ' + nm + ' mistakes · ' + DATA.taught.length + ' words taught' +
+      (r.warns.length ? '<ul>' + r.warns.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '');
+    $('rep').innerHTML = reportBody(DATA, true);
+    $('repcard').hidden = $('matcard').hidden = false;
+    fillFor();
+  }
+  $('read').addEventListener('click', readAnswer);
+  $('ans').addEventListener('paste', function () { setTimeout(readAnswer, 0); });
+
+  /* ---------- the report ---------- */
+  function longDate(iso) {
+    if (!iso) return '';
+    var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    try { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return iso; }
+  }
+  function areaCounts(ms) {
+    var c = {};
+    ms.forEach(function (m) { c[m.area] = (c[m.area] || 0) + m.count; });
+    return Object.keys(c).map(function (k) { return [k, c[k]]; }).sort(function (a, b) { return b[1] - a[1] || AREAS.indexOf(a[0]) - AREAS.indexOf(b[0]); });
+  }
+  function bars(ms) {
+    var ac = areaCounts(ms); if (!ac.length) return '';
+    var max = ac[0][1];
+    return '<div class="bars">' + ac.map(function (a) {
+      return '<span>' + esc(a[0]) + '</span><span class="t"><i class="' + kindOf(a[0]) + '" style="width:' + Math.max(6, Math.round(a[1] / max * 100)) + '%"></i></span><b>' + a[1] + '</b>';
+    }).join('') + '</div>';
+  }
+  function wordList(ws) {
+    return '<dl class="wds">' + ws.map(function (w) {
+      return '<div><dt>' + esc(w.word) + '</dt><dd>' + esc(w.meaning) + (w.example ? '<em>' + esc(w.example) + '</em>' : '') + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+  function reportBody(d, flags) {
+    var h = [];
+    if (d.summary) h.push('<p class="sum">' + esc(d.summary) + '</p>');
+    if (d.topics.length) h.push('<h3>Topics</h3><p class="tags">' + d.topics.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>');
+    if (d.taught.length) h.push('<h3>Words from the class</h3>' + wordList(d.taught));
+    d.students.forEach(function (s) {
+      h.push('<h2 class="rn">' + esc(s.name) + (s.level ? '<small>' + esc(s.level) + '</small>' : '') + '</h2>');
+      if (s.strengths.length) h.push('<h3>What went well</h3><ul class="good">' + s.strengths.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>');
+      if (s.mistakes.length) {
+        h.push('<h3>Mistakes by area</h3>' + bars(s.mistakes));
+        h.push('<h3>Top mistakes</h3><ol class="mis">' + s.mistakes.map(function (m) {
+          return '<li>' + (m.said ? '<p class="said">“' + esc(m.said) + '”' + (flags && m.check ? ' <span class="flag" title="Not word for word in the transcript">⚑</span>' : '') + '</p>' : '') +
+            '<p class="fx"><s>' + esc(m.wrong) + '</s> → <ins>' + esc(m.correct[0]) + '</ins></p>' + (m.why ? '<p class="why">' + esc(m.why) + '</p>' : '') +
+            '<p class="meta">' + esc(m.area) + (m.count > 1 ? ' · <span class="x">×' + m.count + '</span>' : '') + '</p></li>';
+        }).join('') + '</ol>');
+      }
+      if (s.words.length) h.push('<h3>Words to review</h3>' + wordList(s.words));
+      if (s.advice) h.push('<h3>Next step</h3><p class="adv">' + esc(s.advice) + '</p>');
+    });
+    return h.join('\n');
+  }
+  function slug(s) { s = String(s || '').toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return s.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); }
+  function whoLine(d) { return d.kind === 'group' ? d.students.map(function (s) { return s.name; }).join(', ') : (d.students[0] || {}).name || ''; }
+  var SC = 'script';
+  var DOC_CSS = ':root{--paper:#ffffff;--slab:#f6f1ea;--ink:#1a1714;--muted:#6b6157;--rule:#e6ddd0;--red:#b3261e;--v:#2a8a7f;--ok:#17683c;--no:#a8261d;color-scheme:light}' +
+    ':root[data-theme=dark]{--paper:#1b1714;--slab:#26201b;--ink:#f3ece2;--muted:#b3a796;--rule:#352d26;--red:#ff8a7a;--v:#5cc2b5;--ok:#6fd39a;--no:#ff9488;color-scheme:dark}' +
+    '*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Source Serif 4",Georgia,serif}' +
+    '.w{max-width:820px;margin:0 auto;padding:48px 24px 72px}.k{font:700 12.5px/1 "Libre Franklin",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 16px}' +
+    'h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(36px,6vw,58px);line-height:1.04;letter-spacing:-.03em;margin:0 0 12px}' +
+    '.who{font:16px "Libre Franklin",system-ui,sans-serif;color:var(--muted);margin:0}header{border-bottom:4px double var(--ink);padding-bottom:24px;margin-bottom:12px}' +
+    '.sum{font-size:20px;line-height:1.5;margin:26px 0 0}h3{font:700 12px/1 "Libre Franklin",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:30px 0 12px}' +
+    'h2.rn{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:36px;letter-spacing:-.02em;margin:54px 0 0;padding-top:20px;border-top:1px solid var(--ink)}h2.rn small{font:700 14px "Libre Franklin",system-ui,sans-serif;letter-spacing:.1em;color:var(--muted);margin-left:12px}' +
+    '.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0}.tags span{font:15px "Libre Franklin",system-ui,sans-serif;border:1px solid var(--rule);padding:3px 12px;border-radius:99px}' +
+    'ul.good{margin:0;padding-left:1.2em}ul.good li{margin:4px 0}' +
+    '.bars{display:grid;grid-template-columns:minmax(120px,200px) 1fr 34px;gap:7px 14px;align-items:center;font:15px "Libre Franklin",system-ui,sans-serif}.bars .t{height:10px;background:var(--slab);border-radius:99px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--red)}.bars .t i.v{background:var(--v)}.bars b{text-align:right}' +
+    'ol.mis{list-style:none;padding:0;margin:0;counter-reset:m}ol.mis>li{counter-increment:m;position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--rule);break-inside:avoid}' +
+    'ol.mis>li:before{content:counter(m);position:absolute;left:0;top:14px;font:600 28px/1 Fraunces,Georgia,serif;color:var(--red)}.said{color:var(--muted);font-style:italic;margin:0 0 4px}.fx{margin:0}.fx s{color:var(--no)}.fx ins{color:var(--ok);text-decoration:none;font-weight:600}' +
+    '.why{font:15px/1.5 "Libre Franklin",system-ui,sans-serif;color:var(--muted);margin:5px 0 0}.meta{font:700 11.5px "Libre Franklin",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}.meta .x{color:var(--red)}' +
+    'dl.wds{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin:0}dl.wds>div{padding:9px 0;border-bottom:1px solid var(--rule);break-inside:avoid}dl.wds dt{font-weight:600}dl.wds dd{margin:2px 0 0;font:15px/1.45 "Libre Franklin",system-ui,sans-serif;color:var(--muted)}dl.wds dd em{display:block;font:italic 16px/1.5 "Source Serif 4",Georgia,serif;color:var(--ink)}' +
+    '.adv{border-left:3px solid var(--red);padding:2px 0 2px 16px;margin:0;font-style:italic}' +
+    '.tb{position:fixed;top:12px;right:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:6px;padding:6px 10px;font:14px "Libre Franklin",system-ui,sans-serif;cursor:pointer}' +
+    '.made{font:12.5px "Libre Franklin",system-ui,sans-serif;letter-spacing:.06em;color:var(--muted);text-align:center;margin-top:56px}' +
+    '@media (max-width:640px){dl.wds{grid-template-columns:1fr}}@media print{.tb{display:none}body{font-size:11pt}.w{padding:0}h2.rn{break-before:page}h2.rn:first-of-type{break-before:auto}}';
+  var DOC_FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@400;700&display=swap';
+  function docHead(title, extraCss) {
+    return '<!doctype html>\n<html lang="en" data-theme="light">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="generator" content="LessonMark 0.1">\n' +
+      '<title>' + esc(title) + '</title>\n<link rel="icon" type="image/svg+xml" href="' + document.querySelector('link[rel=icon]').getAttribute('href').replace(/"/g, '%22') + '">\n' +
+      '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="' + DOC_FONTS + '" rel="stylesheet">\n' +
+      '<style>' + DOC_CSS + (extraCss || '') + '</style>\n</head>\n<body>\n' +
+      '<button class="tb" type="button" onclick="var r=document.documentElement;r.setAttribute(\'data-theme\',r.getAttribute(\'data-theme\')===\'dark\'?\'light\':\'dark\')">Light / dark</button>\n';
+  }
+  function reportHtml(d) {
+    var title = 'Class report: ' + (whoLine(d) || 'class') + (d.date ? ', ' + longDate(d.date) : '');
+    var json = JSON.stringify(d).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+    return docHead(title) + '<div class="w"><header><p class="k">LessonMark · class report</p><h1>' + esc(whoLine(d) || 'Class report') + '</h1>' +
+      '<p class="who">' + esc([longDate(d.date), d.kind === 'group' ? 'Group class' : 'Individual class'].filter(Boolean).join(' · ')) + '</p></header>\n' +
+      reportBody(d, false) + '\n<p class="made">Made with LessonMark</p></div>\n' +
+      '<' + SC + ' type="application/json" id="lessonmark-data">' + json + '</' + SC + '>\n</body>\n</html>\n';
+  }
+  function download(html, name) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  $('dl-rep').addEventListener('click', function () {
+    if (!DATA) return;
+    download(reportHtml(DATA), ['lessonmark-report', DATA.date, slug(whoLine(DATA))].filter(Boolean).join('-') + '.html');
+  });
+
+  /* ---------- material ---------- */
+  var ASEL = {}, WSEL = {};
+  function fillFor() {
+    var o = DATA.students.map(function (s, i) { return '<option value="' + i + '">' + esc(s.name) + '</option>'; });
+    if (DATA.students.length > 1) o.unshift('<option value="all">The whole group</option>');
+    $('for').innerHTML = o.join(''); fillPicks();
+  }
+  // What the material is made from: one student, or the whole group (no names, same mistakes merged)
+  function target() {
+    var v = $('for').value;
+    if (v !== 'all') { var s = DATA.students[+v]; return { name: s.name, mistakes: s.mistakes, words: mergeWords(s.words, DATA.taught) }; }
+    var seen = {}, ms = [], ws = [];
+    DATA.students.forEach(function (s) {
+      s.mistakes.forEach(function (m) { var k = flatTxt(m.correct[0]); if (seen[k]) { seen[k].count += m.count; return; } var c = JSON.parse(JSON.stringify(m)); seen[k] = c; ms.push(c); });
+      ws = ws.concat(s.words);
+    });
+    ms.sort(function (a, b) { return b.count - a.count; });
+    return { name: '', mistakes: ms, words: mergeWords(ws, DATA.taught) };
+  }
+  function mergeWords(a, b) {
+    var seen = {}, out = [];
+    a.concat(b).forEach(function (w) { var k = w.word.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(w); } });
+    return out;
+  }
+  function fillPicks() {
+    var T = target(); ASEL = {}; WSEL = {};
+    $('areas').innerHTML = areaCounts(T.mistakes).map(function (a) {
+      ASEL[a[0]] = true;
+      return '<label class="chk' + (kindOf(a[0]) === 'v' ? ' k-v' : '') + '"><input type="checkbox" data-area="' + esc(a[0]) + '" checked><span>' + esc(a[0]) + '</span><b>' + a[1] + '</b></label>';
+    }).join('') || '<span class="small">No mistakes in this report.</span>';
+    $('words').innerHTML = T.words.map(function (w) {
+      WSEL[w.word.toLowerCase()] = true;
+      return '<label class="chk k-v"><input type="checkbox" data-word="' + esc(w.word.toLowerCase()) + '" checked><span>' + esc(w.word) + '</span></label>';
+    }).join('') || '<span class="small">No words in this report.</span>';
+    refresh();
+  }
+  function picked() {
+    var T = target();
+    return { name: T.name, mistakes: T.mistakes.filter(function (m) { return ASEL[m.area]; }), words: T.words.filter(function (w) { return WSEL[w.word.toLowerCase()]; }) };
+  }
+  function refresh() {
+    var P = picked(), g = P.mistakes.filter(function (m) { return kindOf(m.area) === 'g'; }).length;
+    $('sel-note').textContent = P.mistakes.length + (P.mistakes.length === 1 ? ' mistake' : ' mistakes') + ' and ' + P.words.length + (P.words.length === 1 ? ' word' : ' words') + ' ticked.';
+    $('dl-vdeck').disabled = !(P.words.length || P.mistakes.length - g);
+    $('dl-gdeck').disabled = !g;
+    $('cp-hw').disabled = !hwJson(P);
+    ['n-vdeck', 'n-gdeck', 'n-hw'].forEach(function (id) { $(id).textContent = ''; });
+    var f = wdFields(P);
+    $('wdf').innerHTML = f.map(function (x, i) {
+      return '<button type="button" class="btn ghost sm" data-wd="' + i + '"' + (x[1] ? '' : ' disabled') + '>' + esc(x[0]) + '</button><span title="' + esc(x[1]) + '">' + esc(x[1].replace(/\n/g, ' · ') || '—') + '</span>';
+    }).join('');
+  }
+  $('for').addEventListener('change', fillPicks);
+  $('areas').addEventListener('change', function (e) { var a = e.target.getAttribute('data-area'); if (a != null) { ASEL[a] = e.target.checked; refresh(); } });
+  $('words').addEventListener('change', function (e) { var w = e.target.getAttribute('data-word'); if (w != null) { WSEL[w] = e.target.checked; refresh(); } });
+  function forWhom(P) { return P.name || 'the group'; }
+  function fileTag(P) { return [DATA.date, slug(P.name || 'group')].filter(Boolean).join('-'); }
+
+  /* decks */
+  var DECK_CSS = '.deck{max-width:640px;margin:0 auto;padding:40px 20px 60px}.deck header{border-bottom:4px double var(--ink);padding-bottom:18px;margin-bottom:26px}.deck h1{font-size:clamp(30px,5vw,46px)}' +
+    '.card{position:relative;min-height:300px;border:1px solid var(--rule);border-top:4px solid var(--red);border-radius:6px;background:var(--paper);box-shadow:0 18px 40px -24px rgba(0,0,0,.4);padding:34px 30px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;text-align:center;user-select:none}' +
+    '.card .lb{font:700 11.5px "Libre Franklin",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 14px}.card .fr{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,5vw,38px);line-height:1.2;font-weight:600;margin:0}' +
+    '.card .fr.s{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(21px,3.6vw,26px);font-weight:400;line-height:1.4}.card .bk{display:none}.card.flip .fr{display:none}.card.flip .bk{display:block}' +
+    '.bk .m{font-size:21px;line-height:1.45;margin:0 0 12px}.bk .ok{color:var(--ok);font-weight:600}.bk .ex{font-style:italic;color:var(--muted);margin:0 0 8px}.bk .ar{font:700 11.5px "Libre Franklin",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}' +
+    '.card .tap{position:absolute;bottom:12px;left:0;right:0;font:13px "Libre Franklin",system-ui,sans-serif;color:var(--muted)}' +
+    '.nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:22px 0 0;font-family:"Libre Franklin",system-ui,sans-serif}.nav button{font:600 15px "Libre Franklin",system-ui,sans-serif;padding:9px 16px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer}' +
+    '.nav button.g{background:transparent;color:var(--ink)}.nav button:hover{background:var(--red);border-color:var(--red);color:#fff}.nav .c{font-variant-numeric:tabular-nums;color:var(--muted);min-width:70px;text-align:center}' +
+    '.keys{font:13px "Libre Franklin",system-ui,sans-serif;color:var(--muted);text-align:center;margin:18px 0 0}@media print{.nav,.keys,.tap{display:none}}';
+  function deckHtml(title, sub, cards) {
+    var json = JSON.stringify(cards).replace(/</g, '\\u003c');
+    var js = '(function(){var C=' + json + ',o=C.map(function(_,i){return i}),i=0,el=document.getElementById("card"),cn=document.getElementById("cnt");' +
+      'function show(){var c=C[o[i]];el.classList.remove("flip");el.innerHTML="<p class=lb>"+c.l+"</p><p class=\\"fr"+(c.s?" s":"")+"\\">"+c.f+"</p><div class=bk>"+c.b+"</div><p class=tap>Tap to turn</p>";cn.textContent=(i+1)+" / "+C.length}' +
+      'function go(d){i=(i+d+C.length)%C.length;show()}el.addEventListener("click",function(){el.classList.toggle("flip")});' +
+      'document.getElementById("prev").onclick=function(){go(-1)};document.getElementById("next").onclick=function(){go(1)};' +
+      'document.getElementById("mix").onclick=function(){for(var k=o.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=o[k];o[k]=o[j];o[j]=t}i=0;show()};' +
+      'document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key===" "||e.key==="Enter"){e.preventDefault();el.classList.toggle("flip")}});show()})();';
+    return docHead(title, DECK_CSS) + '<div class="deck"><header><p class="k">LessonMark · flashcards</p><h1>' + esc(title) + '</h1><p class="who">' + esc(sub) + '</p></header>' +
+      '<div class="card" id="card" role="button" tabindex="0" aria-live="polite"></div>' +
+      '<div class="nav"><button type="button" class="g" id="prev">← Back</button><span class="c" id="cnt"></span><button type="button" id="next">Next →</button><button type="button" class="g" id="mix">Shuffle</button></div>' +
+      '<p class="keys">Keyboard: ← → to move, space to turn the card.</p><p class="made">Made with LessonMark</p></div>\n' +
+      '<' + SC + '>' + js + '</' + SC + '>\n</body>\n</html>\n';
+  }
+  function subLine(P) { return [P.name || 'Group', longDate(DATA.date)].filter(Boolean).join(' · '); }
+  function mistakeCard(m) {
+    return { l: "What's wrong?", s: 1, f: esc(m.wrong), b: '<p class="m ok">' + esc(m.correct[0]) + '</p>' + (m.why ? '<p class="ex">' + esc(m.why) + '</p>' : '') + '<p class="ar">' + esc(m.area) + '</p>' };
+  }
+  $('dl-vdeck').addEventListener('click', function () {
+    var P = picked(), cards = P.words.map(function (w) {
+      return { l: 'Word', f: esc(w.word), b: '<p class="m">' + esc(w.meaning || '—') + '</p>' + (w.example ? '<p class="ex">' + esc(w.example) + '</p>' : '') };
+    }).concat(P.mistakes.filter(function (m) { return kindOf(m.area) === 'v'; }).map(mistakeCard));
+    if (!cards.length) return;
+    download(deckHtml('Vocabulary deck', subLine(P), cards), 'vocabulary-deck-' + fileTag(P) + '.html');
+    $('n-vdeck').textContent = cards.length + ' cards';
+  });
+  $('dl-gdeck').addEventListener('click', function () {
+    var P = picked(), cards = P.mistakes.filter(function (m) { return kindOf(m.area) === 'g'; }).map(mistakeCard);
+    if (!cards.length) return;
+    download(deckHtml('Grammar deck', subLine(P), cards), 'grammar-deck-' + fileTag(P) + '.html');
+    $('n-gdeck').textContent = cards.length + ' cards';
+  });
+
+  /* homework: HomeworkRender's JSON, built here without an AI */
+  function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function gapped(w) {
+    var ex = String(w.example || '').replace(/[{}|]/g, ''), base = w.word.replace(/[{}|]/g, '').replace(/^to\s+/i, '');
+    if (!ex || !base) return null;
+    var m = ex.match(new RegExp('(^|[^A-Za-z])(' + reEsc(base) + ')(?![A-Za-z])', 'i'));
+    if (!m) return null;
+    var at = m.index + m[1].length;
+    return ex.slice(0, at) + '{' + m[2] + '}' + ex.slice(at + m[2].length);
+  }
+  function hwJson(P) {
+    var ex = [];
+    var fix = P.mistakes.filter(function (m) { return flatTxt(m.wrong) !== flatTxt(m.correct[0]); }).slice(0, 10);
+    if (fix.length) ex.push({ type: 'error_correction', title: 'Fix the mistakes', instructions: 'Each sentence has one mistake from our class. Write the correct sentence.', minutes: Math.max(4, fix.length),
+      items: fix.map(function (m) { return { wrong: m.wrong, correct: m.correct }; }) });
+    var gaps = P.words.map(gapped).filter(Boolean).slice(0, 10);
+    if (gaps.length >= 3) ex.push({ type: 'gap_fill', title: 'Words from our class', instructions: 'Complete the sentences with the words in the box.', minutes: Math.max(4, gaps.length), word_bank: true, items: gaps });
+    var pairs = P.words.filter(function (w) { return w.meaning; }).slice(0, 8);
+    if (pairs.length >= 3) ex.push({ type: 'matching', title: 'What do they mean?', instructions: 'Match each word or expression with its meaning.', minutes: 4,
+      items: pairs.map(function (w) { return { left: w.word, right: w.meaning }; }) });
+    if (!ex.length) return null;
+    return { title: 'Homework: ' + (P.name ? P.name + ', ' : '') + (longDate(DATA.date) || 'our class'), reminder: null, exercises: ex };
+  }
+  $('cp-hw').addEventListener('click', function () {
+    var j = hwJson(picked()); if (!j) return;
+    copyText('```json\n' + JSON.stringify(j, null, 2) + '\n```', function () { flash($('n-hw'), 'Copied · ' + j.exercises.length + (j.exercises.length === 1 ? ' exercise' : ' exercises')); },
+      function () { flash($('n-hw'), 'Could not copy.'); });
+  });
+
+  /* game: WordDealer's boxes */
+  function wdFields(P) {
+    var areas = areaCounts(P.mistakes).slice(0, 3).map(function (a) { return a[0].toLowerCase(); });
+    return [['Topic', DATA.topics.slice(0, 3).join(', ')], ['Language focus', areas.join(', ')],
+      ['Must-include words', P.words.map(function (w) { return w.word; }).join(', ')],
+      ['Students’ mistakes', P.mistakes.map(function (m) { return m.wrong; }).join('\n')]];
+  }
+  $('wdf').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-wd]'); if (!b) return;
+    var f = wdFields(picked())[+b.getAttribute('data-wd')], lbl = f[0];
+    copyText(f[1], function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = lbl; }, 1600); }, function () {});
+  });
+
+  /* ---------- compare ---------- */
+  var REPS = [];
+  function readReport(text, name) {
+    var m = String(text).match(/<script[^>]*id="lessonmark-data"[^>]*>([\s\S]*?)<\/script>/i), j;
+    try { j = JSON.parse(m ? m[1] : text); } catch (e) { return null; }
+    return j && j.lessonmark && Array.isArray(j.students) ? j : null;
+  }
+  function addFiles(files) {
+    var bad = [], left = files.length;
+    $('c-err').hidden = true;
+    each(files, function (f) {
+      var r = new FileReader();
+      r.onload = function () {
+        var d = readReport(r.result, f.name);
+        if (d) { d._file = f.name; REPS.push(d); } else bad.push(f.name);
+        if (--left === 0) {
+          if (bad.length) { $('c-err').textContent = 'Not a LessonMark report: ' + bad.join(', ') + '.'; $('c-err').hidden = false; }
+          drawCompare();
+        }
+      };
+      r.readAsText(f, 'utf-8');
+    });
+  }
+  $('c-choose').addEventListener('click', function () { $('cfi').click(); });
+  $('cfi').addEventListener('change', function () { if (this.files && this.files.length) addFiles(this.files); this.value = ''; });
+  $('c-list').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-rm]'); if (!b) return;
+    var k = b.getAttribute('data-rm');
+    if (k === 'cur') CUR_OFF = true; else REPS.splice(+k, 1);
+    drawCompare();
+  });
+  var CUR_OFF = false;
+  function allReps() {
+    var a = REPS.map(function (r, i) { return { d: r, key: String(i), label: r._file }; });
+    if (DATA && !CUR_OFF) a.push({ d: DATA, key: 'cur', label: 'The report on the New report tab' });
+    return a.sort(function (x, y) { return String(x.d.date || '').localeCompare(String(y.d.date || '')); });
+  }
+  function shortDate(iso) {
+    if (!iso) return '?';
+    var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    try { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + (p[0] !== String(new Date().getFullYear()) ? ' ' + p[0].slice(2) : ''); } catch (e) { return iso; }
+  }
+  function drawCompare() {
+    var R = allReps();
+    $('c-list').innerHTML = R.map(function (r) {
+      return '<li><b>' + esc(longDate(r.d.date) || 'No date') + '</b><span>' + esc(whoLine(r.d)) + ' · ' + esc(r.label) + '</span><button type="button" data-rm="' + r.key + '" aria-label="Remove">×</button></li>';
+    }).join('');
+    $('c-res').hidden = !R.length;
+    if (!R.length) return;
+    var names = {}, prev = $('c-who').value;
+    R.forEach(function (r) { r.d.students.forEach(function (s) { var k = s.name.toLowerCase(); if (!names[k]) names[k] = s.name; }); });
+    var keys = Object.keys(names).sort();
+    $('c-who').innerHTML = keys.map(function (k) { return '<option value="' + esc(k) + '">' + esc(names[k]) + '</option>'; }).join('') + (keys.length > 1 ? '<option value="*">Everyone together</option>' : '');
+    if (prev && (prev === '*' || names[prev])) $('c-who').value = prev;
+    drawTable();
+  }
+  $('c-who').addEventListener('change', drawTable);
+  function drawTable() {
+    var R = allReps(), who = $('c-who').value;
+    var cols = R.map(function (r) {
+      var ss = r.d.students.filter(function (s) { return who === '*' || s.name.toLowerCase() === who; });
+      if (!ss.length) return null;
+      var ms = [], ws = 0, lv = [];
+      ss.forEach(function (s) { ms = ms.concat(s.mistakes); ws += s.words.length; if (s.level) lv.push(s.level); });
+      var ac = {}; ms.forEach(function (m) { ac[m.area] = (ac[m.area] || 0) + m.count; });
+      return { date: r.d.date, ac: ac, total: ms.reduce(function (t, m) { return t + m.count; }, 0), n: ms.length, words: ws, level: lv.join(', ') };
+    }).filter(Boolean);
+    if (!cols.length) { $('c-table').innerHTML = ''; return; }
+    var used = AREAS.filter(function (a) { return cols.some(function (c) { return c.ac[a]; }); });
+    var max = Math.max.apply(null, cols.map(function (c) { return Math.max.apply(null, [1].concat(used.map(function (a) { return c.ac[a] || 0; }))); }));
+    var many = cols.length > 1;
+    function change(a, b) { if (!many) return ''; var d = b - a; return '<td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : 'eq') + '">' + (d > 0 ? '▲ ' + d : d < 0 ? '▼ ' + (-d) : '=') + '</td>'; }
+    var h = '<thead><tr><th></th>' + cols.map(function (c) { return '<th>' + esc(shortDate(c.date)) + '</th>'; }).join('') + (many ? '<th>Change</th>' : '') + '</tr></thead><tbody>';
+    h += '<tr><td>Level</td>' + cols.map(function (c) { return '<td>' + esc(c.level || '—') + '</td>'; }).join('') + (many ? '<td></td>' : '') + '</tr>';
+    h += '<tr class="tot"><td>Mistakes</td>' + cols.map(function (c) { return '<td>' + c.total + '</td>'; }).join('') + change(cols[0].total, cols[cols.length - 1].total) + '</tr>';
+    h += '<tr><td>Different mistakes</td>' + cols.map(function (c) { return '<td>' + c.n + '</td>'; }).join('') + change(cols[0].n, cols[cols.length - 1].n) + '</tr>';
+    h += '<tr><td>Words to review</td>' + cols.map(function (c) { return '<td>' + c.words + '</td>'; }).join('') + (many ? '<td></td>' : '') + '</tr>';
+    [['g', 'Grammar'], ['v', 'Vocabulary']].forEach(function (k) {
+      var list = used.filter(function (a) { return kindOf(a) === k[0]; });
+      if (!list.length) return;
+      h += '<tr class="sec"><td colspan="' + (cols.length + 1 + (many ? 1 : 0)) + '">' + k[1] + '</td></tr>';
+      list.forEach(function (a) {
+        h += '<tr><td>' + esc(a) + '</td>' + cols.map(function (c) {
+          var n = c.ac[a] || 0;
+          return '<td>' + (n ? '<span class="cell"><i class="' + k[0] + '" style="width:' + Math.round(n / max * 48) + 'px"></i>' + n + '</span>' : '<span class="eq">·</span>') + '</td>';
+        }).join('') + change(cols[0].ac[a] || 0, cols[cols.length - 1].ac[a] || 0) + '</tr>';
+      });
+    });
+    $('c-table').innerHTML = h + '</tbody>';
+  }
+
+  /* ---------- dropping files ---------- */
+  var dragN = 0;
+  document.addEventListener('dragenter', function () { dragN++; if (!$('cmpmode').hidden) $('cdrop').classList.add('over'); });
+  document.addEventListener('dragover', function (e) { e.preventDefault(); });
+  document.addEventListener('dragleave', function () { if (--dragN <= 0) { dragN = 0; $('cdrop').classList.remove('over'); } });
+  document.addEventListener('drop', function (e) {
+    e.preventDefault(); dragN = 0; $('cdrop').classList.remove('over');
+    var fs = e.dataTransfer && e.dataTransfer.files; if (!fs || !fs.length) return;
+    if (!$('cmpmode').hidden) addFiles(fs); else readTr(fs);
+  });
+
+  if (load('lm-mode') === 'cmp') setMode('cmp');
+})();
+</script>
+</body>
+</html>
