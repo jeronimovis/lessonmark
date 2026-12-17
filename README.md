@@ -1,6 +1,9 @@
-<p align="center"><img src="lessonmark-icon.svg" alt="LessonMark logo" width="110"></p>
-
-<h1 align="center">LessonMark</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/lessonmark-logo-dark.svg">
+    <img src="assets/lessonmark-logo-light.svg" alt="LessonMark" width="460">
+  </picture>
+</p>
 
 <p align="center">From the Zoom transcript of a class to a report on each student, with flashcards, homework and a game made from their mistakes.</p>
 
@@ -30,8 +33,10 @@ Everything happens in your browser. The transcript, the report and your choices 
 |---|---|
 | [`index.html`](index.html) | LessonMark itself. |
 | [`reference.html`](reference.html) | The illustrated reference: every step, the report, the material, comparing reports and what to do if something goes wrong. |
-| `lessonmark-icon.svg` | The logo, light version. |
-| `lessonmark-icon-dark.svg` | The logo, dark version. |
+| `assets/lessonmark-logo-light.svg` | The logo, light version. |
+| `assets/lessonmark-logo-dark.svg` | The logo, dark version. |
+| `assets/lessonmark-icon.svg` | The icon, light version. |
+| `assets/lessonmark-icon-dark.svg` | The icon, dark version. |
 
 To use it on your own computer, download `index.html` and `reference.html` into the same folder and open `index.html` in your browser.
 
