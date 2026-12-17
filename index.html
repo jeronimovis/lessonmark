@@ -624,7 +624,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     if (d.topics.length) h.push('<h3>Topics</h3><p class="tags">' + d.topics.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>');
     if (d.taught.length) h.push('<h3>Words from the class</h3>' + wordList(d.taught));
     d.students.forEach(function (s, si) {
-      var head = '<h2 class="rn">' + esc(s.name) + (s.level ? '<small>' + esc(s.level) + '</small>' : '') + '</h2>';
+      var head = '<h2 class="rn">' + esc(s.name) + (mode === 'page' && s.level ? '<small>' + esc(s.level) + '</small>' : '') + '</h2>';   // levels stay on this page
       var peek = s.mistakes.length + (s.mistakes.length === 1 ? ' mistake' : ' mistakes') + ' · ' + s.words.length + (s.words.length === 1 ? ' word' : ' words');
       h.push(fold ? '<details class="stu"><summary>' + head + '<span class="peek">' + peek + '</span></summary>' : head);
       if (s.strengths.length) h.push('<h3>What went well</h3><ul class="good">' + s.strengths.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>');
@@ -677,6 +677,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
       '<button class="tb" type="button" onclick="var r=document.documentElement;r.setAttribute(\'data-theme\',r.getAttribute(\'data-theme\')===\'dark\'?\'light\':\'dark\')">Light / dark</button>\n';
   }
   function reportHtml(d, mode) {
+    d = JSON.parse(JSON.stringify(d)); delete d.level; d.students.forEach(function (s) { delete s.level; });   // no levels in the file
     var title = 'Class report: ' + (whoLine(d) || 'class') + (d.date ? ', ' + longDate(d.date) : '');
     var json = JSON.stringify(d).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     return docHead(title) + '<div class="w"><header><p class="k">LessonMark · class report</p><h1>' + esc(whoLine(d) || 'Class report') + '</h1>' +
@@ -928,7 +929,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     var many = cols.length > 1;
     function change(a, b) { if (!many) return ''; var d = b - a; return '<td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : 'eq') + '">' + (d > 0 ? '▲ ' + d : d < 0 ? '▼ ' + (-d) : '=') + '</td>'; }
     var h = '<thead><tr><th></th>' + cols.map(function (c) { return '<th>' + esc(shortDate(c.date)) + '</th>'; }).join('') + (many ? '<th>Change</th>' : '') + '</tr></thead><tbody>';
-    h += '<tr><td>Level</td>' + cols.map(function (c) { return '<td>' + esc(c.level || '—') + '</td>'; }).join('') + (many ? '<td></td>' : '') + '</tr>';
+    if (cols.some(function (c) { return c.level; })) h += '<tr><td>Level</td>' + cols.map(function (c) { return '<td>' + esc(c.level || '—') + '</td>'; }).join('') + (many ? '<td></td>' : '') + '</tr>';
     h += '<tr class="tot"><td>Mistakes</td>' + cols.map(function (c) { return '<td>' + c.total + '</td>'; }).join('') + change(cols[0].total, cols[cols.length - 1].total) + '</tr>';
     h += '<tr><td>Different mistakes</td>' + cols.map(function (c) { return '<td>' + c.n + '</td>'; }).join('') + change(cols[0].n, cols[cols.length - 1].n) + '</tr>';
     h += '<tr><td>Words to review</td>' + cols.map(function (c) { return '<td>' + c.words + '</td>'; }).join('') + (many ? '<td></td>' : '') + '</tr>';
