@@ -39,6 +39,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;background-color:var(--bgc);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:6px 6px;transition:background-color .25s,color .25s}
 button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top :focus-visible,.hero :focus-visible,.modes :focus-visible,.made a:focus-visible{outline-color:#ffd27a}
 a{color:var(--accent)}
 [hidden]{display:none!important}
 code{font-size:.88em;background:var(--slab);padding:1px 5px;border-radius:4px}
@@ -79,15 +80,16 @@ h1{font-family:var(--head);font-weight:700;font-size:clamp(36px,6vw,56px);line-h
 .modes button small{display:block;font-family:var(--ui);font-size:14px;font-weight:400;line-height:1.4;margin-top:5px;opacity:.9}
 .modes button[aria-selected=true]{background:var(--tile);color:var(--tile-ink);border:2px solid var(--tile);transform:rotate(-1.2deg) translateY(-4px);box-shadow:0 5px 0 var(--tile-edge),0 18px 26px -12px rgba(0,0,0,.6)}
 .modes button:nth-child(2)[aria-selected=true]{transform:rotate(1.2deg) translateY(-4px)}
-.modes button[aria-selected=true]:before{content:"\2713";border:0;background:var(--red);color:#fff;font-family:var(--ui);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.modes button[aria-selected=true]:before{content:"\2713";border:0;background:#b3261e;color:#fff;font-family:var(--ui);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
 @media (prefers-reduced-motion:reduce){.modes button{transition:none}}
 
 /* cards */
 .part,.drop{--c:var(--c1);position:relative;background:var(--paper);border-radius:12px;border-left:8px solid var(--c);padding:22px 24px 26px;box-shadow:0 18px 34px -18px rgba(0,0,0,.65)}
 .part{margin-top:18px}
 .part.p2{--c:var(--c2)} .part.p3{--c:var(--c3)} .part.p4{--c:var(--c4)} .part.p5{--c:var(--c1)}
-.part > h3{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0 0 16px}
-.part > h3 span{font-size:13px;font-weight:700;line-height:1.5;color:#fff;background:var(--c);border-radius:99px;padding:2px 11px;font-variant-numeric:lining-nums}
+.part > h2{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:600;font-size:24px;letter-spacing:-.01em;margin:0 0 16px}
+.part > h2 span{font-size:13px;font-weight:700;line-height:1.5;color:#fff;background:var(--c);border-radius:99px;padding:2px 11px;font-variant-numeric:lining-nums}
+.part.p3 > h2 span{color:#2a1e1c}   /* dark ink: white on yellow is hard to read */
 @media (max-width:560px){.part,.drop{padding:18px 16px 20px;border-left-width:6px}}
 .drop{text-align:center;padding:30px 26px 26px}
 .drop.over{background:var(--accent-soft)}
@@ -106,7 +108,7 @@ textarea{display:block;width:100%;min-height:150px;padding:10px 12px;border:2px 
 .btn:disabled,.btn:disabled:hover{opacity:.45;cursor:not-allowed;transform:none;filter:none}
 .btn.big{font-size:16.5px;padding:12px 26px}
 .btn.sm{font-size:13.5px;padding:6px 12px;box-shadow:none}
-select,input[type=text],input[type=date]{border:2px solid var(--rule);border-radius:8px;background:var(--field);color:var(--ink);padding:9px 12px;font-family:var(--ui);font-size:16px;outline:none}
+select,input[type=text],input[type=date],input[type=number]{border:2px solid var(--rule);border-radius:8px;background:var(--field);color:var(--ink);padding:9px 12px;font-family:var(--ui);font-size:16px;outline:none}
 select{-webkit-appearance:none;appearance:none;padding-right:38px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%2376605c' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
 select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--focus);outline:none}
 .hint{font-size:14px;color:var(--muted);margin:6px 0 0;max-width:44em;line-height:1.55}
@@ -151,6 +153,11 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
 .rep details.stu h2.rn{margin:0;padding:0;border:0}
 .rep details.stu > summary .peek{font-size:13.5px;color:var(--muted);font-weight:700}
 .rep .sdl{margin:20px 0 6px}
+.rep .ren{flex:none;border:0;background:none;color:var(--muted);cursor:pointer;padding:4px 6px;border-radius:6px;opacity:.55;display:flex}
+.rep .ren:hover,.rep .ren:focus-visible{opacity:1;color:var(--accent);background:var(--slab)}
+.rep .ren svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rep .renrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px}
+.rep .renrow input{flex:1;min-width:160px;max-width:280px}
 .rep h2.rn small{font-family:var(--ui);font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-left:10px}
 .rep h3{font-family:var(--ui);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:22px 0 8px}
 .rep .tline{font-size:15px;color:var(--muted);margin:0 0 10px}.rep .tline b{color:var(--ink)}
@@ -199,6 +206,10 @@ dl.wds dd em{display:block;color:var(--ink);opacity:.85}
 .out p{font-size:14px;color:var(--muted);margin:0 0 12px;line-height:1.45}
 .out .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .out .done{font-size:13.5px;color:var(--ok);font-weight:700}
+.out .chk.wt{display:inline-flex;font-size:14px;padding:5px 11px;margin:0 0 12px}
+.out .wt textarea{min-height:84px;font-family:var(--font);font-size:14.5px;margin:0 0 8px}
+.out .wtw{display:flex;align-items:center;gap:8px}
+.out .wtw input{width:80px;padding:6px 8px}
 .wdf{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:0 0 4px}
 .wdf span{font-size:13.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
@@ -240,14 +251,14 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   </header>
 
   <div class="modes" role="tablist">
-    <button type="button" role="tab" id="t-new" aria-selected="true">New report<small>One transcript, one prompt, for one student or a whole group.</small></button>
-    <button type="button" role="tab" id="t-cmp" aria-selected="false">Compare reports<small>Open saved reports and see how the mistakes change. No AI needed.</small></button>
+    <button type="button" role="tab" id="t-new" aria-controls="newmode" aria-selected="true">New report<small>One transcript, one prompt, for one student or a whole group.</small></button>
+    <button type="button" role="tab" id="t-cmp" aria-controls="cmpmode" aria-selected="false">Compare reports<small>Open saved reports and see how the mistakes change. No AI needed.</small></button>
   </div>
 
   <!-- ========== NEW REPORT ========== -->
-  <div id="newmode">
+  <div id="newmode" role="tabpanel" aria-labelledby="t-new">
     <section class="part" style="margin-top:0">
-      <h3><span>1</span>The class</h3>
+      <h2><span>1</span>The class</h2>
       <textarea id="tr" spellcheck="false" aria-label="Class transcript" placeholder="Paste the Zoom transcript here, or drop one or more .vtt or .txt files on this page."></textarea>
       <div class="go flat" style="margin-bottom:14px">
         <button type="button" class="btn ghost sm" id="tr-file">Add transcript files</button>
@@ -272,7 +283,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     </section>
 
     <section class="part p2">
-      <h3><span>2</span>Copy the prompt</h3>
+      <h2><span>2</span>Copy the prompt</h2>
       <p class="hint" style="margin:0 0 16px">Each AI button copies the prompt and opens that AI in a new tab. The AI answers with a block of text in curly brackets, called JSON.</p>
       <div class="go flat">
         <button type="button" class="btn big" id="copy">Copy prompt</button>
@@ -289,14 +300,14 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     </section>
 
     <section class="part p3">
-      <h3><span>3</span>Paste the AI’s answer</h3>
+      <h2><span>3</span>Paste the AI’s answer</h2>
       <textarea id="ans" spellcheck="false" aria-label="The AI’s answer" placeholder="Paste the whole answer here. The page finds the JSON in it."></textarea>
       <button type="button" class="btn ghost" id="read">Read the answer</button>
       <div class="status" id="status" aria-live="polite"></div>
     </section>
 
     <section class="part p4" id="repcard" hidden>
-      <h3><span>4</span>The report</h3>
+      <h2><span>4</span>The report</h2>
       <div class="rep" id="rep"></div>
       <div class="go">
         <button type="button" class="btn big" id="dl-rep">Download the report</button>
@@ -305,8 +316,8 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     </section>
 
     <section class="part p5" id="matcard" hidden>
-      <h3><span>5</span>Make material</h3>
-      <div class="for"><label for="for">Material for</label><select id="for"></select></div>
+      <h2><span>5</span>Make material</h2>
+      <div class="for"><label for="for">Material for</label><select id="for"></select><label class="chk"><input type="checkbox" id="stamp"><span>Names and dates on the material</span></label></div>
       <p class="lbl2">Areas to practise <span>· most frequent first</span><span class="allnone"><button type="button" data-all="areas" data-on="1">Select all</button><button type="button" data-all="areas" data-on="0">Clear all</button></span></p>
       <div class="seg" id="areas"></div>
       <p class="lbl2">Words <span>· from the student and from your teaching</span><span class="allnone"><button type="button" data-all="words" data-on="1">Select all</button><button type="button" data-all="words" data-on="0">Clear all</button></span></p>
@@ -318,6 +329,9 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
         <div class="out"><h4>Grammar deck</h4><p>Flashcards of the mistakes: the sentence on the front, the fix and the rule on the back.</p>
           <div class="row"><button type="button" class="btn sm" id="dl-gdeck">Download</button><span class="done" id="n-gdeck"></span></div></div>
         <div class="out"><h4>Homework</h4><p>For HomeworkRender. Paste it in <b>Write new exercises</b>, step 3 “Paste the AI’s answer”.</p>
+          <label class="chk wt"><input type="checkbox" id="wt-on"><span>Add a writing task</span></label>
+          <div class="wt" id="wt" hidden><textarea id="wt-p" aria-label="Writing task" placeholder="Write the task for the student."></textarea>
+            <p class="wtw"><label for="wt-min">Words</label><input type="number" id="wt-min" value="80" min="10" step="10"><span>to</span><input type="number" id="wt-max" value="100" min="10" step="10" aria-label="Most words"></p></div>
           <div class="row"><button type="button" class="btn sm" id="cp-hw">Copy for HomeworkRender</button><span class="done" id="n-hw"></span></div></div>
         <div class="out"><h4>Game</h4><p>For WordDealer. Copy each line into the matching box.</p>
           <div class="wdf" id="wdf"></div></div>
@@ -326,7 +340,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   </div>
 
   <!-- ========== COMPARE ========== -->
-  <div id="cmpmode" hidden>
+  <div id="cmpmode" role="tabpanel" aria-labelledby="t-cmp" hidden>
     <div class="drop" id="cdrop">
       <h2>Open LessonMark reports</h2>
       <p>Drag report files onto this page, or:</p>
@@ -337,7 +351,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     </div>
     <input type="file" id="cfi" accept=".html,.htm,.json" multiple hidden>
     <section class="part p2" id="c-res" hidden>
-      <h3><span>✓</span>Compare</h3>
+      <h2><span>✓</span>Compare</h2>
       <div class="for"><label for="c-who">Student</label><select id="c-who"></select></div>
       <div class="cmp-wrap"><table class="cmp" id="c-table"></table></div>
       <p class="hint">Numbers count every time a mistake happened. In the last column, ▼ means fewer mistakes than in the first report.</p>
@@ -409,10 +423,10 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     }).map(function (l) { return l.replace(/^\s*\[?\d{1,2}:\d{2}(:\d{2})?\]?\s+/, ''); })
       .join('\n').replace(/\n{3,}/g, '\n\n').trim();
   }
-  var SPK = /^\s*([A-ZÁÉÍÓÚÑÜ][^:\n]{0,40}?):\s+\S/;
+  var SPK = /^\s*([^\s:\d=][^:\n]{0,39}?):\s+\S/;   // any Zoom name: "jero", "(Host) Jero", "Juan99"; not times or part lines
   function speakers(t) {
     var c = {};
-    t.split('\n').forEach(function (l) { var m = l.match(SPK); if (m && !/\d{2}/.test(m[1])) c[m[1].trim()] = (c[m[1].trim()] || 0) + 1; });
+    t.split('\n').forEach(function (l) { var m = l.match(SPK); if (m) c[m[1].trim()] = (c[m[1].trim()] || 0) + 1; });
     return Object.keys(c).map(function (k) { return [k, c[k]]; }).filter(function (x) { return x[1] > 1; }).sort(function (a, b) { return b[1] - a[1]; });
   }
   function trStats() {
@@ -468,16 +482,17 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
 
   /* ---------- the prompt ---------- */
   var EXAMPLE = JSON.stringify({
-    summary: 'Regi talked about her new job at an architecture studio and her plans for a trip to Japan. She spoke fluently and asked good questions.',
-    topics: ['her new job', 'a trip to Japan'],
+    summary: 'Regi talked about a new job at an architecture studio and plans for a trip to Japan. Regi spoke fluently and asked good questions.',
+    topics: ['a new job', 'a trip to Japan'],
     taught: [{ word: 'to settle in', meaning: 'to start to feel comfortable in a new place or job', example: 'It took me a few weeks to settle in at the new studio.' }],
     students: [{
       name: 'Regi', level: 'C1',
-      strengths: ['She uses linking words well to tell a story: "first of all", "in the end".', 'Her questions are natural and correct.'],
+      strengths: ['Uses linking words well to tell a story: "first of all", "in the end".', 'Asks natural and correct questions.'],
       mistakes: [{ said: 'I am working there since March and I like it a lot', wrong: 'I am working there since March.', correct: ['I have been working there since March.', "I've been working there since March."],
         area: 'Verb tenses', why: 'With "since" and "for", use the present perfect continuous for something that started in the past and continues now.', count: 3 }],
       words: [{ word: 'itinerary', meaning: 'a plan of a journey, with the places you will visit', example: 'Our itinerary includes three days in Kyoto.' }],
-      advice: 'Practise the present perfect with "since" and "for" when you talk about your job.'
+      advice: 'Practise the present perfect with "since" and "for" when you talk about your job.',
+      writing: 'Write an email to a friend about a job you started recently: what you do, how long you have been there and what you like about it.'
     }]
   }, null, 2);
   function makePrompt() {
@@ -499,10 +514,12 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     P.push('- "students": one entry per student, with:');
     P.push('  - "name": the first name as it appears in the transcript.');
     P.push('  - "level": the CEFR level.');
-    P.push('  - "strengths": 2 to 4 specific things the student did well, with short examples from the transcript.');
+    P.push('  - "strengths": 2 to 4 specific things the student did well, as short notes that start with a verb, with short examples from the transcript.');
     P.push('  - "mistakes": the student’s top 5 mistakes at most, the most frequent and important first. A mistake that happens several times is one entry, and "count" says how many times it happened.');
     P.push('  - "words": the student’s top 10 words and expressions at most: words they needed and didn’t know, used wrongly, or learned in this class.');
     P.push('  - "advice": one or two sentences about what to practise next.');
+    P.push('  - "writing": a writing task for homework, 1 to 3 sentences, about the topics of the class, that makes the student use the words and the grammar of their mistakes. Write to the student as "you", with no names or dates, so the task works for any student at this level.');
+    if (group) P.push('- "writing" at the top level of the JSON: one more writing task like these, for the whole group.');
     P.push('', 'EACH MISTAKE');
     P.push('- "said": the student’s words copied exactly from the transcript, at most 25 words.');
     P.push('- "wrong": one short sentence with this mistake and no other mistakes (correct anything else in it).');
@@ -517,8 +534,8 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     P.push('', 'RULES');
     P.push('- Zoom transcripts mishear words. Ignore words that look like transcription errors and list only mistakes the student surely made.');
     P.push('- No pronunciation mistakes: a transcript can’t show them.');
-    P.push('- Write in English, in a friendly and honest tone that the students themselves could read. Write about the students in the third person.');
-    P.push('- "summary", "strengths" and "advice" are only about the students’ English: grammar, vocabulary, fluency, and how clearly and logically they explain and connect their ideas. Leave out everything else that happened in the class, such as connection problems, power cuts, arriving late, noise or personal news. Wrong: "She had a power outage, but when she was connected she showed strong vocabulary." Right: "She used precise vocabulary and formed new words correctly, for example \'unreliable\' and \'affordability\'."');
+    P.push('- Write in English, in a friendly and honest tone that the students themselves could read. Never use he, she, him, her, his or hers for a student: the name on a Zoom account may belong to someone else. Start each of the "strengths" with a verb, like notes ("Explained…", "Uses…"). Write "advice" as an instruction ("Practise…"). In "summary", use the students\' names.');
+    P.push('- "summary", "strengths" and "advice" are only about the students’ English: grammar, vocabulary, fluency, and how clearly and logically they explain and connect their ideas. Leave out everything else that happened in the class, such as connection problems, power cuts, arriving late, noise or personal news. Wrong: "Had a power outage, but once connected showed strong vocabulary." Right: "Used precise vocabulary and formed new words correctly, for example \'unreliable\' and \'affordability\'."');
     P.push('- Never invent quotes: every "said" must be in the transcript.');
     P.push('', 'ANSWER FORMAT');
     P.push('Reply with only one JSON object in a code block, with no comments, in this format:');
@@ -531,28 +548,33 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   showPrompt();
   var TIP = $('copied').textContent;
   function flash(el, msg, back) { el.textContent = msg; clearTimeout(el._t); el._t = setTimeout(function () { el.textContent = back || ''; }, 6000); }
-  function copyText(t, ok, bad) {
+  function copyText(t, ok, bad, now) {
     function byHand() {
-      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      var ta = document.createElement('textarea'), r = false; ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { if (document.execCommand('copy')) ok(); else throw 0; } catch (e) { bad(); }
-      ta.remove();
+      try { r = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); return r;
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, byHand); else byHand();
+    if (now && byHand()) { ok(); return; }   // the AI links open a new tab: copy at once, before the tab takes the focus
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { if (byHand()) ok(); else bad(); });
+    else if (byHand()) ok(); else bad();
   }
-  function copyPrompt(where) {
+  function copyPrompt(where, now) {
     if (!cleanTranscript($('tr').value)) { flash($('copied'), 'Paste the transcript in step 1 first.', TIP); return false; }
     copyText(makePrompt(), function () { flash($('copied'), where ? 'Copied. Paste it into ' + where + ' (Ctrl+V, or ⌘V on a Mac).' : 'Copied. Paste it into your AI chat.', TIP); },
-      function () { flash($('copied'), 'Could not copy. Open “See the prompt” and copy it from there.', TIP); });
+      function () { flash($('copied'), 'Could not copy. Open “See the prompt” and copy it from there.', TIP); }, now);
   }
   $('copy').addEventListener('click', function () { copyPrompt(''); });
-  $('ais').addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a && copyPrompt(a.textContent.trim()) === false) e.preventDefault(); });
+  $('ais').addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a && copyPrompt(a.textContent.trim(), true) === false) e.preventDefault(); });
 
   /* ---------- reading the answer ---------- */
   function findJson(t) {
     t = String(t || '');
-    var fence = t.match(/```(?:json)?\s*\n([\s\S]*?)```/i);
-    if (fence && fence[1].indexOf('{') > -1) { try { return findJson(fence[1].replace(/```/g, '')); } catch (e) {} }
+    var re = /```[a-z]*[ \t]*\n([\s\S]*?)```/gi, f;   // every code block, the first that reads as JSON wins
+    while ((f = re.exec(t))) if (f[1].indexOf('{') > -1) { try { return parseLoose(f[1]); } catch (e) {} }
+    return parseLoose(t);
+  }
+  function parseLoose(t) {
     var a = t.indexOf('{'), b = t.lastIndexOf('}');
     if (a < 0 || b < a) throw new Error('none');
     var s = t.slice(a, b + 1);
@@ -566,16 +588,19 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     if (typeof w === 'string') w = { word: w };
     return w && one(w.word) ? { word: one(w.word), meaning: one(w.meaning), example: one(w.example) } : null;
   }
+  function wtask(w) { return one(w && typeof w === 'object' ? w.prompt : w); }
   function flatTxt(s) { s = String(s || '').toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return s.replace(/[‘’]/g, "'").replace(/[^a-z0-9']+/g, ' ').trim(); }
   function normalise(j, info) {
     var warns = [], notIn = 0,
-        trf = flatTxt(cleanTranscript($('tr').value).replace(/^=== Part .*$/gm, '').replace(/^\s*[A-ZÁÉÍÓÚÑÜ][^:\n]{0,40}?:\s+/gm, ''));   // without speaker names, so a quote can run across two lines
+        ct = cleanTranscript($('tr').value).replace(/^=== Part .*$/gm, ''), sp = {};
+    speakers(ct).forEach(function (x) { sp[x[0]] = 1; });   // only names that speak more than once, so "I mean: …" stays
+    var trf = flatTxt(ct.split('\n').map(function (l) { var m = l.match(SPK); return m && sp[m[1].trim()] ? l.slice(l.indexOf(':') + 1) : l; }).join('\n'));   // without speaker names, so a quote can run across two lines
     var d = { lessonmark: 1, date: info.date, kind: info.kind, level: info.level, summary: one(j.summary), topics: arr(j.topics).map(one).filter(Boolean),
-      taught: arr(j.taught).map(word).filter(Boolean), students: [] };
+      taught: arr(j.taught).map(word).filter(Boolean), writing: wtask(j.writing), students: [] };
     arr(j.students).forEach(function (s, si) {
       if (!s || typeof s !== 'object') return;
       var st = { name: one(s.name) || 'Student ' + (si + 1), level: one(s.level) || info.level, strengths: arr(s.strengths).map(one).filter(Boolean),
-        mistakes: [], words: arr(s.words).map(word).filter(Boolean).slice(0, 10), advice: one(s.advice) };
+        mistakes: [], words: arr(s.words).map(word).filter(Boolean).slice(0, 10), advice: one(s.advice), writing: wtask(s.writing) };
       arr(s.mistakes).forEach(function (m) {
         if (!m || typeof m !== 'object') return;
         var c = arr(m.correct).map(one).filter(Boolean), w = one(m.wrong) || one(m.said);
@@ -645,7 +670,8 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     if (d.topics.length) h.push('<h3>Topics</h3><p class="tags">' + d.topics.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>');
     if (d.taught.length) h.push('<h3>Words from the class</h3>' + wordList(d.taught));
     d.students.forEach(function (s, si) {
-      var head = '<h2 class="rn">' + esc(s.name) + (mode === 'page' && s.level ? '<small>' + esc(s.level) + '</small>' : '') + '</h2>';   // levels stay on this page
+      var head = '<h2 class="rn">' + esc(s.name) + (mode === 'page' && s.level ? '<small>' + esc(s.level) + '</small>' : '') + '</h2>' +   // levels stay on this page
+        (mode === 'page' ? '<button type="button" class="ren" data-ren="' + si + '" title="Change the name" aria-label="Change ' + esc(s.name) + '’s name"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>' : '');
       var peek = s.mistakes.length + (s.mistakes.length === 1 ? ' mistake' : ' mistakes') + ' · ' + s.words.length + (s.words.length === 1 ? ' word' : ' words');
       h.push(fold ? '<details class="stu"><summary>' + head + '<span class="peek">' + peek + '</span></summary>' : head);
       if (s.strengths.length) h.push('<h3>What went well</h3><ul class="good">' + s.strengths.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>');
@@ -688,7 +714,8 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     '@media (max-width:640px){dl.wds{grid-template-columns:1fr}}details.stu{border-top:1px solid var(--ink);margin-top:40px}details.stu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 0 2px}details.stu>summary::-webkit-details-marker{display:none}' +
     'details.stu>summary:after{content:"";width:11px;height:11px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-6px 4px 0 auto}details.stu[open]>summary:after{transform:rotate(-135deg);margin-top:4px}' +
     'details.stu h2.rn{margin:0;padding:0;border:0}details.stu>summary:hover h2.rn{color:var(--red)}.peek{font:700 13.5px "Libre Franklin",system-ui,sans-serif;color:var(--muted)}' +
-    '@media print{.tb{display:none}body{font-size:11pt}.w{padding:0}details.stu{break-before:page;border:0}details.stu:first-of-type{break-before:auto}details.stu>summary:after{display:none}}';
+    '@media print{.tb{display:none}body{font-size:11pt}.w{padding:0}details.stu{break-before:page;border:0}details.stu:first-of-type{break-before:auto}details.stu>summary:after{display:none}}' +
+    '@media print{:root[data-theme=dark]{--paper:#ffffff;--slab:#f6f1ea;--ink:#1a1714;--muted:#6b6157;--rule:#e6ddd0;--red:#b3261e;--v:#2a8a7f;--ok:#17683c;--no:#a8261d;color-scheme:light}}';   // dark on screen, light on paper
   var DOC_FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@400;700&display=swap';
   function docHead(title, extraCss) {
     return '<!doctype html>\n<html lang="en" data-theme="light">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="generator" content="LessonMark 0.1">\n' +
@@ -724,6 +751,45 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     download(reportHtml(d, 'single'), ['lessonmark-report', DATA.date, slug(s.name)].filter(Boolean).join('-') + '.html');
   });
 
+  // Change a student's name: for a student who joined from someone else's computer or account
+  function redrawRep() {
+    var open = [];
+    each($('rep').querySelectorAll('details.stu'), function (d, i) { if (d.open) open.push(i); });
+    $('rep').innerHTML = '<p class="tline" id="tline"></p>' + reportBody(DATA, true, 'page'); syncTname();
+    var ds = $('rep').querySelectorAll('details.stu'); open.forEach(function (i) { if (ds[i]) ds[i].open = true; });
+    each($('for').options, function (o) { if (o.value !== 'all') o.textContent = DATA.students[+o.value].name; });
+    refresh();
+  }
+  // The old name goes out of the summary, topics and comments too (not out of the students' own words in "said")
+  function renameIn(old, neu) {
+    if (old.length < 2) return;
+    // the name as Zoom wrote it, or with a capital first letter ("marcelo", "Marcelo"), but never "will" for "Will"
+    var alts = [old], cap = old.charAt(0).toUpperCase() + old.slice(1); if (cap !== old) alts.push(cap);
+    var re = new RegExp('(^|[^\\p{L}])(?:' + alts.map(reEsc).join('|') + ')(?![\\p{L}])', 'gu');
+    function fix(t) { return String(t || '').replace(re, function (m, pre) { return pre + neu; }); }
+    DATA.summary = fix(DATA.summary); DATA.topics = DATA.topics.map(fix); DATA.writing = fix(DATA.writing);
+    DATA.students.forEach(function (s) {
+      s.strengths = s.strengths.map(fix); s.advice = fix(s.advice); s.writing = fix(s.writing);
+      s.mistakes.forEach(function (m) { m.why = fix(m.why); });
+    });
+    $('wt-p').value = fix($('wt-p').value);
+  }
+  $('rep').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ren]'); if (!b || !DATA) return;
+    e.preventDefault();   // the pencil sits in the summary: don't open or close the student
+    var si = +b.getAttribute('data-ren'), det = b.closest('details'), row = det.querySelector('.renrow');
+    det.open = true;
+    if (row) { row.querySelector('input').focus(); return; }
+    row = document.createElement('p'); row.className = 'renrow';
+    row.innerHTML = '<input type="text" aria-label="Student’s name" value="' + esc(DATA.students[si].name) + '"><button type="button" class="btn sm">Save</button><button type="button" class="btn ghost sm">Cancel</button>';
+    det.querySelector('summary').insertAdjacentElement('afterend', row);
+    var inp = row.querySelector('input'), bs = row.querySelectorAll('button');
+    function save() { var v = one(inp.value); if (v && v !== DATA.students[si].name) { renameIn(DATA.students[si].name, v); DATA.students[si].name = v; redrawRep(); } else row.remove(); }
+    inp.addEventListener('keydown', function (k) { if (k.key === 'Enter') { k.preventDefault(); save(); } else if (k.key === 'Escape') row.remove(); });
+    bs[0].addEventListener('click', save); bs[1].addEventListener('click', function () { row.remove(); });
+    inp.focus(); inp.select();
+  });
+
   /* ---------- material ---------- */
   var ASEL = {}, WSEL = {};
   function fillFor() {
@@ -734,14 +800,14 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   // What the material is made from: one student, or the whole group (no names, same mistakes merged)
   function target() {
     var v = $('for').value;
-    if (v !== 'all') { var s = DATA.students[+v]; return { name: s.name, mistakes: s.mistakes, words: mergeWords(s.words, DATA.taught) }; }
+    if (v !== 'all') { var s = DATA.students[+v]; return { name: s.name, mistakes: s.mistakes, words: mergeWords(s.words, DATA.taught), writing: s.writing || '' }; }
     var seen = {}, ms = [], ws = [];
     DATA.students.forEach(function (s) {
       s.mistakes.forEach(function (m) { var k = flatTxt(m.correct[0]); if (seen[k]) { seen[k].count += m.count; return; } var c = JSON.parse(JSON.stringify(m)); seen[k] = c; ms.push(c); });
       ws = ws.concat(s.words);
     });
     ms.sort(function (a, b) { return b.count - a.count; });
-    return { name: '', mistakes: ms, words: mergeWords(ws, DATA.taught) };
+    return { name: '', mistakes: ms, words: mergeWords(ws, DATA.taught), writing: DATA.writing || (DATA.students[0] || {}).writing || '' };
   }
   function mergeWords(a, b) {
     var seen = {}, out = [];
@@ -758,6 +824,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
       WSEL[w.word.toLowerCase()] = true;
       return '<label class="chk k-v"><input type="checkbox" data-word="' + esc(w.word.toLowerCase()) + '" checked><span>' + esc(w.word) + '</span></label>';
     }).join('') || '<span class="small">No words in this report.</span>';
+    $('wt-p').value = T.writing || '';
     refresh();
   }
   function picked() {
@@ -777,6 +844,8 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     }).join('');
   }
   $('for').addEventListener('change', fillPicks);
+  $('wt-on').addEventListener('change', function () { $('wt').hidden = !this.checked; refresh(); });
+  ['wt-p', 'wt-min', 'wt-max'].forEach(function (id) { $(id).addEventListener('input', refresh); });
   $('matcard').addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-all]'); if (!b) return;
     var on = b.getAttribute('data-on') === '1', box = $(b.getAttribute('data-all'));
@@ -789,7 +858,9 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   });
   $('areas').addEventListener('change', function (e) { var a = e.target.getAttribute('data-area'); if (a != null) { ASEL[a] = e.target.checked; refresh(); } });
   $('words').addEventListener('change', function (e) { var w = e.target.getAttribute('data-word'); if (w != null) { WSEL[w] = e.target.checked; refresh(); } });
-  function fileTag(P) { return [DATA.date, slug(P.name || 'group')].filter(Boolean).join('-'); }
+  // Names and dates are off by default: the material stays timeless and works for any student
+  function stamp() { return $('stamp').checked; }
+  function fileTag(P) { var t = stamp() ? [DATA.date, slug(P.name || 'group')].filter(Boolean).join('-') : ''; return t ? '-' + t : ''; }
 
   /* decks */
   var DECK_CSS = '.deck{max-width:640px;margin:0 auto;padding:40px 20px 60px}.deck header{border-bottom:4px double var(--ink);padding-bottom:18px;margin-bottom:26px}.deck h1{font-size:clamp(30px,5vw,46px)}' +
@@ -801,7 +872,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     '.bk .m{font-size:21px;line-height:1.45;margin:0 0 12px}.bk .ok{color:var(--ok);font-weight:600}.bk .ex{font-style:italic;color:var(--muted);margin:0 0 8px}.bk .ar{font:700 11.5px "Libre Franklin",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}' +
     '.card .tap{position:absolute;bottom:12px;left:0;right:0;font:13px "Libre Franklin",system-ui,sans-serif;color:var(--muted)}' +
     '.nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:22px 0 0;font-family:"Libre Franklin",system-ui,sans-serif}.nav button{font:600 15px "Libre Franklin",system-ui,sans-serif;padding:9px 16px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer}' +
-    '.nav button.g{background:transparent;color:var(--ink)}.nav button:hover{background:var(--red);border-color:var(--red);color:#fff}.nav .c{font-variant-numeric:tabular-nums;color:var(--muted);min-width:70px;text-align:center}' +
+    '.nav button.g{background:transparent;color:var(--ink)}.nav button:hover{background:var(--red);border-color:var(--red);color:var(--paper)}.nav .c{font-variant-numeric:tabular-nums;color:var(--muted);min-width:70px;text-align:center}' +
     '.keys{font:13px "Libre Franklin",system-ui,sans-serif;color:var(--muted);text-align:center;margin:18px 0 0}@media print{.nav,.keys,.tap{display:none}.card .in{transform:none!important}.card .back{display:none}}';
   function deckHtml(title, sub, cards) {
     var json = JSON.stringify(cards).replace(/</g, '\\u003c');
@@ -811,13 +882,13 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
       'document.getElementById("prev").onclick=function(){go(-1)};document.getElementById("next").onclick=function(){go(1)};' +
       'document.getElementById("mix").onclick=function(){for(var k=o.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=o[k];o[k]=o[j];o[j]=t}i=0;show()};' +
       'document.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("button,a,input,select,textarea"))return;if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key===" "||e.key==="Enter"){e.preventDefault();el.classList.toggle("flip")}});show()})();';
-    return docHead(title, DECK_CSS) + '<div class="deck"><header><p class="k">LessonMark · flashcards</p><h1>' + esc(title) + '</h1><p class="who">' + esc(sub) + '</p>' + byLine(tname()) + '</header>' +
+    return docHead(title, DECK_CSS) + '<div class="deck"><header><p class="k">LessonMark · flashcards</p><h1>' + esc(title) + '</h1>' + (sub ? '<p class="who">' + esc(sub) + '</p>' : '') + byLine(tname()) + '</header>' +
       '<div class="card" id="card" role="button" tabindex="0" aria-live="polite"></div>' +
       '<div class="nav"><button type="button" class="g" id="prev">← Back</button><span class="c" id="cnt"></span><button type="button" id="next">Next →</button><button type="button" class="g" id="mix">Shuffle</button></div>' +
       '<p class="keys">Keyboard: ← → to move, space to turn the card.</p>' + MADE + '</div>\n' +
       '<' + SC + '>' + js + '</' + SC + '>\n</body>\n</html>\n';
   }
-  function subLine(P) { return [P.name || 'Group', longDate(DATA.date)].filter(Boolean).join(' · '); }
+  function subLine(P) { return stamp() ? [P.name || 'Group', longDate(DATA.date)].filter(Boolean).join(' · ') : ''; }
   function mistakeCard(m) {
     return { l: "What's wrong?", s: 1, f: esc(m.wrong), b: '<p class="m ok">' + esc(m.correct[0]) + '</p>' + (m.why ? '<p class="ex">' + esc(m.why) + '</p>' : '') + '<p class="ar">' + esc(m.area) + '</p>' };
   }
@@ -826,13 +897,13 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
       return { l: 'Word', f: esc(w.word), b: '<p class="m">' + esc(w.meaning || '—') + '</p>' + (w.example ? '<p class="ex">' + esc(w.example) + '</p>' : '') };
     }).concat(P.mistakes.filter(function (m) { return kindOf(m.area) === 'v'; }).map(mistakeCard));
     if (!cards.length) return;
-    download(deckHtml('Vocabulary deck', subLine(P), cards), 'vocabulary-deck-' + fileTag(P) + '.html');
+    download(deckHtml('Vocabulary deck', subLine(P), cards), 'vocabulary-deck' + fileTag(P) + '.html');
     $('n-vdeck').textContent = cards.length + ' cards';
   });
   $('dl-gdeck').addEventListener('click', function () {
     var P = picked(), cards = P.mistakes.filter(function (m) { return inDeck(kindOf(m.area)); }).map(mistakeCard);
     if (!cards.length) return;
-    download(deckHtml('Grammar deck', subLine(P), cards), 'grammar-deck-' + fileTag(P) + '.html');
+    download(deckHtml('Grammar deck', subLine(P), cards), 'grammar-deck' + fileTag(P) + '.html');
     $('n-gdeck').textContent = cards.length + ' cards';
   });
 
@@ -856,8 +927,14 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     var pairs = P.words.filter(function (w) { return w.meaning; }).slice(0, 8);
     if (pairs.length >= 3) ex.push({ type: 'matching', title: 'What do they mean?', instructions: 'Match each word or expression with its meaning.', minutes: 4,
       items: pairs.map(function (w) { return { left: w.word, right: w.meaning }; }) });
+    var wp = $('wt-on').checked ? one($('wt-p').value) : '';
+    if (wp) {
+      var lo = Math.max(10, parseInt($('wt-min').value, 10) || 80), hi = Math.max(lo, parseInt($('wt-max').value, 10) || lo + 20);
+      ex.push({ type: 'writing', title: 'Writing', instructions: 'Write ' + lo + ' to ' + hi + ' words.', minutes: hi > 120 ? 20 : 15, items: [{ prompt: wp, min: lo, max: hi }] });
+    }
     if (!ex.length) return null;
-    return { title: 'Homework: ' + (P.name ? P.name + ', ' : '') + (longDate(DATA.date) || 'our class'), reminder: null, exercises: ex };
+    var who = stamp() ? [P.name, longDate(DATA.date)].filter(Boolean).join(', ') : '';
+    return { title: 'Homework' + (who ? ': ' + who : ''), reminder: null, exercises: ex };
   }
   $('cp-hw').addEventListener('click', function () {
     var j = hwJson(picked()); if (!j) return;
@@ -869,8 +946,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
   function wdFields(P) {
     var areas = areaCounts(P.mistakes).slice(0, 3).map(function (a) { return a[0].toLowerCase(); });
     return [['Topic', DATA.topics.slice(0, 3).join(', ')], ['Language focus', areas.join(', ')],
-      ['Must-include words', P.words.map(function (w) { return w.word; }).join(', ')],
-      ['Students’ mistakes', P.mistakes.map(function (m) { return m.wrong; }).join('\n')]];
+      ['Must-include words', P.words.map(function (w) { return w.word; }).join(', ')]];
   }
   $('wdf').addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-wd]'); if (!b) return;
@@ -943,10 +1019,10 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     var cols = R.map(function (r) {
       var ss = r.d.students.filter(function (s) { return who === '*' || s.name.toLowerCase() === who; });
       if (!ss.length) return null;
-      var ms = [], ws = 0, lv = [];
-      ss.forEach(function (s) { ms = ms.concat(s.mistakes); ws += s.words.length; if (s.level) lv.push(s.level); });
+      var ms = [], ws = 0;
+      ss.forEach(function (s) { ms = ms.concat(s.mistakes); ws += s.words.length; });
       var ac = {}; ms.forEach(function (m) { ac[m.area] = (ac[m.area] || 0) + m.count; });
-      return { date: r.d.date, ac: ac, total: ms.reduce(function (t, m) { return t + m.count; }, 0), n: ms.length, words: ws, level: lv.join(', ') };
+      return { date: r.d.date, ac: ac, total: ms.reduce(function (t, m) { return t + m.count; }, 0), n: ms.length, words: ws };
     }).filter(Boolean);
     if (!cols.length) { $('c-table').innerHTML = ''; return; }
     var used = AREAS.filter(function (a) { return cols.some(function (c) { return c.ac[a]; }); });
@@ -954,7 +1030,6 @@ table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
     var many = cols.length > 1;
     function change(a, b) { if (!many) return ''; var d = b - a; return '<td class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : 'eq') + '">' + (d > 0 ? '▲ ' + d : d < 0 ? '▼ ' + (-d) : '=') + '</td>'; }
     var h = '<thead><tr><th></th>' + cols.map(function (c) { return '<th>' + esc(shortDate(c.date)) + '</th>'; }).join('') + (many ? '<th>Change</th>' : '') + '</tr></thead><tbody>';
-    if (cols.some(function (c) { return c.level; })) h += '<tr><td>Level</td>' + cols.map(function (c) { return '<td>' + esc(c.level || '—') + '</td>'; }).join('') + (many ? '<td></td>' : '') + '</tr>';
     h += '<tr class="tot"><td>Mistakes</td>' + cols.map(function (c) { return '<td>' + c.total + '</td>'; }).join('') + change(cols[0].total, cols[cols.length - 1].total) + '</tr>';
     h += '<tr><td>Different mistakes</td>' + cols.map(function (c) { return '<td>' + c.n + '</td>'; }).join('') + change(cols[0].n, cols[cols.length - 1].n) + '</tr>';
     h += '<tr><td>Words to review</td>' + cols.map(function (c) { return '<td>' + c.words + '</td>'; }).join('') + (many ? '<td></td>' : '') + '</tr>';
